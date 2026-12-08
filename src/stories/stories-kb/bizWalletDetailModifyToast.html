@@ -35,11 +35,6 @@
               <span class="wallet-detail-account-value">012345-67-890134</span>
             </div>
           </div>
-          <div class="wallet-detail-more-wrapper">
-            <button type="button" aria-label="더보기" class="btn-wallet-detail-more">
-              <i aria-hidden="true" class="icon-wallet-detail-more"></i>
-            </button>
-          </div>
         </section>
         <section class="wallet-detail-token-container">
           <span class="wallet-detail-token-title">예금 토큰</span>
@@ -49,23 +44,18 @@
           </span>
           <!-- <span class="wallet-detail-token-status-wrapper">
  <i class="icon-wallet-detail-token-status" aria-hidden="true"></i>
- <span class="wallet-detail-token-status">결제/송금/전환 입금/예금 전환 불가</span>
+ <span class="wallet-detail-token-status">전환 입금/결제/송금/예금 전환 불가</span>
  </span> -->
         </section>
         <section class="wallet-detail-action-container">
           <div class="wallet-detail-action-top">
-            <!-- <button aria-label="전환 입금하기" type="button" class="btn-wallet-detail-action disabled">전환 입금</button>
- <button aria-label="예금 전환하기" type="button" class="btn-wallet-detail-action disabled">예금 전환</button>
- <button aria-label="송금하기" type="button" class="btn-wallet-detail-action transfer disabled">송금</button> -->
             <button aria-label="전환 입금하기" type="button" class="btn-wallet-detail-action">전환 입금</button>
-            <button aria-label="예금 전환하기" type="button" class="btn-wallet-detail-action">예금 전환</button>
+            <button aria-label="결제하기" type="button" class="btn-wallet-detail-action">결제</button>
             <button aria-label="송금하기" type="button" class="btn-wallet-detail-action transfer">송금</button>
           </div>
-          <div class="wallet-detail-action-bottom">
-            <button type="button" class="btn-wallet-detail-qr">
-              <span class="wallet-detail-qr-title"> QR로 결제하기 </span>
-              <i aria-hidden="true" class="icon-wallet-detail-qr"> </i>
-            </button>
+          <!-- 피그마(거래내역 조회): 버튼 3개 아래 '예금 전환' 밑줄 글자 버튼 -->
+          <div class="wallet-detail-action-text">
+            <button aria-label="예금 전환하기" type="button" class="btn-wallet-detail-action-text">예금 전환</button>
           </div>
         </section>
         <section class="wallet-detail-filter-container">
@@ -142,6 +132,7 @@
                 <span class="common-transactions-value sign-plus">+30,000</span>
                 <span class="common-transactions-won">원</span>
               </div>
+              <span class="wallet-detail-history-balance"><span class="common-font-roboto">2,584,710</span><span>원</span></span>
             </div>
           </div>
           <div class="wallet-detail-history-item">
@@ -158,6 +149,7 @@
                 <span class="common-transactions-value sign-minus">-5,600</span>
                 <span class="common-transactions-won">원</span>
               </div>
+              <span class="wallet-detail-history-balance"><span class="common-font-roboto">2,554,710</span><span>원</span></span>
             </div>
           </div>
           <div class="wallet-detail-history-item">
@@ -189,6 +181,7 @@
                 <span class="common-transactions-value sign-plus">+30,000</span>
                 <span class="common-transactions-won">원</span>
               </div>
+              <span class="wallet-detail-history-balance"><span class="common-font-roboto">2,560,310</span><span>원</span></span>
             </div>
           </div>
           <div class="wallet-detail-history-item">
@@ -205,6 +198,7 @@
                 <span class="common-transactions-value sign-minus">-30,600</span>
                 <span class="common-transactions-won">원</span>
               </div>
+              <span class="wallet-detail-history-balance"><span class="common-font-roboto">2,530,310</span><span>원</span></span>
             </div>
           </div>
           <div class="wallet-detail-history-item">
@@ -221,6 +215,7 @@
                 <span class="common-transactions-value sign-minus">-30,000</span>
                 <span class="common-transactions-won">원</span>
               </div>
+              <span class="wallet-detail-history-balance"><span class="common-font-roboto">2,560,910</span><span>원</span></span>
             </div>
           </div>
           <div class="wallet-detail-history-item">
@@ -237,6 +232,7 @@
                 <span class="common-transactions-value sign-plus">+30,000</span>
                 <span class="common-transactions-won">원</span>
               </div>
+              <span class="wallet-detail-history-balance"><span class="common-font-roboto">2,590,910</span><span>원</span></span>
             </div>
           </div>
           <div class="wallet-detail-history-item">
@@ -253,6 +249,7 @@
                 <span class="common-transactions-value sign-minus">-30,600</span>
                 <span class="common-transactions-won">원</span>
               </div>
+              <span class="wallet-detail-history-balance"><span class="common-font-roboto">2,560,910</span><span>원</span></span>
             </div>
           </div>
           <div class="wallet-detail-history-item">
@@ -269,6 +266,7 @@
                 <span class="common-transactions-value sign-plus">+30,000</span>
                 <span class="common-transactions-won">원</span>
               </div>
+              <span class="wallet-detail-history-balance"><span class="common-font-roboto">2,591,510</span><span>원</span></span>
             </div>
           </div>
         </section>

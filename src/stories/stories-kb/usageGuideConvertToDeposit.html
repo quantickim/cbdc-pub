@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>이용안내 - 예금 전환</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+    <script type="text/javascript" src="../../shared/assets/js/js-kb/app.js"></script>
+  </head>
+  <body class="KBB">
+    <!-- 지갑 설정 > 이용안내 '예금 전환' 탭 (스토리보드 0.9 232p). 단계 그림은 퍼블리싱·디자인 전이라 글만 둔다 -->
+    <div class="page-qr-guide-KBB">
+      <!-- 독립 상단 닫기 헤더 -->
+      <header class="qr-guide-header">
+        <button type="button" class="btn-guide-close" aria-label="닫기">
+          <i class="icon-guide-close" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <!-- 이용안내 탭 6개: 화면 너비를 넘으면 좌우 스크롤, 누른 탭은 앞 탭이 조금 보이게 왼쪽으로 이동 (0.9 229·231p) -->
+      <nav class="common-tab-nav" aria-label="이용안내 탭">
+        <ul class="common-tab-list">
+          <li class="tab-item">
+            <button type="button" class="tab-btn" aria-selected="false" data-href="paymentQRScanGuide.html">QR 스캔하기</button>
+          </li>
+          <li class="tab-item">
+            <button type="button" class="tab-btn" aria-selected="false" data-href="paymentQRShowGuide.html">QR 보여주기</button>
+          </li>
+          <li class="tab-item">
+            <button type="button" class="tab-btn" aria-selected="false" data-href="usageGuideConvertToToken.html">전환 입금</button>
+          </li>
+          <li class="tab-item is-active">
+            <button type="button" class="tab-btn" aria-selected="true" data-href="usageGuideConvertToDeposit.html">예금 전환</button>
+          </li>
+          <li class="tab-item">
+            <button type="button" class="tab-btn" aria-selected="false" data-href="usageGuideRemittance.html">송금</button>
+          </li>
+          <li class="tab-item">
+            <button type="button" class="tab-btn" aria-selected="false" data-href="usageGuideLimit.html">한도</button>
+          </li>
+        </ul>
+      </nav>
+
+      <main class="qr-guide-main">
+        <section class="guide-step-section">
+          <h2 class="step-title">1. 예금 전환 선택</h2>
+          <p class="step-desc">거래내역 조회에서 ‘예금 전환’을 선택해 주세요.</p>
+          <!-- 단계 그림(○○ 화면 활용)은 디자인이 나오면 넣는다 -->
+        </section>
+
+        <section class="guide-step-section">
+          <h2 class="step-title">2. 금액 입력</h2>
+          <p class="step-desc">예금 토큰을 연계계좌의 예금으로 바꿔요.</p>
+          <p class="step-desc">지갑 잔액 안에서 금액을 입력해 주세요.</p>
+          <!-- 단계 그림(○○ 화면 활용)은 디자인이 나오면 넣는다 -->
+        </section>
+
+        <section class="guide-step-section">
+          <h2 class="step-title">3. 확인 및 인증</h2>
+          <p class="step-desc">전자지갑 주소, 연계계좌, 금액을 확인한 뒤 ‘전환하기’를 누르고 KB국민인증서로 인증해 주세요.</p>
+          <!-- 단계 그림(○○ 화면 활용)은 디자인이 나오면 넣는다 -->
+        </section>
+
+        <section class="guide-step-section">
+          <h2 class="step-title">4. 전환 완료</h2>
+          <p class="step-desc">예금 토큰 잔액에서 금액이 빠지고 연계계좌로 입금돼요.</p>
+          <p class="step-desc">거래 내용은 최대 5분 내에 이용내역에서 확인할 수 있어요.</p>
+          <!-- 단계 그림(○○ 화면 활용)은 디자인이 나오면 넣는다 -->
+        </section>
+
+        <section class="guide-step-section guide-extra-section">
+          <h2 class="step-title">TIP</h2>
+          <p class="step-desc">자동 출금을 설정하면 지갑 잔액이 설정한 보유 한도를 넘을 때 넘는 금액이 연계계좌로 자동 입금돼요.</p>
+          <!-- 단계 그림(○○ 화면 활용)은 디자인이 나오면 넣는다 -->
+        </section>
+      </main>
+    </div>
+    <script>
+      // 활성 탭이 보이도록 탭 줄을 옮긴다. 바로 앞 탭은 반쯤 보이게 남긴다 (0.9 231p 2번 탭 자동 스크롤, 앱과 같음)
+      // 글꼴을 다 불러온 뒤에 계산해야 탭 너비가 맞는다
+      window.addEventListener('load', function () {
+        var list = document.querySelector('.common-tab-list');
+        var active = list && list.querySelector('.tab-item.is-active');
+        if (!active) return;
+        var prev = active.previousElementSibling;
+        list.scrollLeft = Math.max(0, active.offsetLeft - list.offsetLeft - (prev ? prev.offsetWidth / 2 : 0));
+      });
+    </script>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

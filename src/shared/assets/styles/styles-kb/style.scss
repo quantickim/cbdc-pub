@@ -252,6 +252,12 @@
           font-weight: 300;
           line-height: 20px;
           letter-spacing: -0.14px;
+          // 피그마(메인_홈 5889:40121): 밑줄 글자만, 꺽쇠 없음 (2026-12-07 반영). 아래 꺽쇠 스타일은 마크업에서 뺐고 규칙만 남겨 둠
+          .main-wallet-link-voucher {
+            text-decoration: underline;
+            text-decoration-skip-ink: none;
+            text-underline-position: from-font;
+          }
           .icon-main-wallet-arrow {
             @include icon-style('icon_arrow_20.svg', 20px);
           }
@@ -336,10 +342,18 @@
         font-weight: 300;
         line-height: var(--Body-3_Light-Line-Height, 21px); /* 140% */
         letter-spacing: var(--Body-3_Light-Tracking, -0.2px);
+        // 피그마(메인_홈 5889:39611): 사용 가능 바우처 개수 '[n]' 파란 Medium (0.9 68p 4번, 2026-12-07 반영)
+        .main-voucher-count {
+          color: var(--Colors-Point-Blue, #287eff);
+          font-weight: 500;
+          line-height: 21px;
+          letter-spacing: -0.2px;
+        }
       }
+      // 피그마(메인_홈 5889:39613): icon_arrow_20 (20px)
       .icon-main-voucher-arrow {
         flex-shrink: 0;
-        @include icon-style('icon_arrow_16.svg', 16px);
+        @include icon-style('icon_arrow_right_20.svg', 20px);
       }
     }
 
@@ -419,9 +433,6 @@
         flex-direction: column;
         gap: 24px;
         .main-transactions-history-wrapper {
-          &:has(+ .main-transactions-history-wrapper) {
-            // margin-bottom: 24px;
-          }
           .main-transactions-info-wrapper {
             display: flex;
             flex-direction: column;
@@ -833,15 +844,16 @@
           line-height: 20px;
           letter-spacing: -0.14px;
         }
+        // 피그마(거래내역 조회) Number 3_Light: Roboto 15px / 20px, 굵기 400
         .wallet-detail-account-value {
           color: #696e76;
           text-align: right;
           font-family: 'Roboto';
-          font-size: 14px;
+          font-size: 15px;
           font-style: normal;
-          font-weight: 300;
+          font-weight: 400;
           line-height: 20px;
-          letter-spacing: -0.14px;
+          letter-spacing: -0.2px;
         }
       }
     }
@@ -948,6 +960,34 @@
           font-weight: 300;
           line-height: 21px;
           letter-spacing: -0.3px;
+        }
+      }
+    }
+    // 피그마(지갑 설정(설정)_거래내역 조회 5889:44108, 2026-12-07 반영): 버튼 3개(전환 입금·결제·송금) 아래 '예금 전환' 밑줄 글자 버튼.
+    // 사이 24px 는 .wallet-detail-action-container 의 gap 으로 들어간다
+    .wallet-detail-action-text {
+      display: flex;
+      justify-content: center;
+      .btn-wallet-detail-action-text {
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: #696e76;
+        font-family: 'KBText';
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 20px;
+        letter-spacing: -0.14px;
+        text-decoration: underline;
+        text-decoration-skip-ink: none;
+        text-underline-position: from-font;
+        cursor: pointer;
+        // 거래제한 지갑: 버튼들의 비활성 글자색과 같게 (피그마 시안 없음)
+        &.disabled,
+        &:disabled {
+          color: #aab0b8;
+          cursor: default;
         }
       }
     }
@@ -1238,6 +1278,30 @@
       }
       .wallet-detail-history-item-bottom {
         align-self: flex-end;
+        // 스토리보드 0.9 p80 4번: 거래금액 아래 잔액 (디자인 전 임시 모양, 오른쪽 정렬·보조 글자색)
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        // 피그마(거래내역 조회 5889:43940, 2026-12-07 반영): 숫자 Roboto 14px · '원' 13px, 사이 2px
+        .wallet-detail-history-balance {
+          display: inline-flex;
+          align-items: center;
+          gap: 2px;
+          margin-top: 2px;
+          color: #696e76;
+          font-family: 'KBText';
+          font-size: 13px;
+          font-style: normal;
+          font-weight: 300;
+          line-height: 18px;
+          letter-spacing: -0.2px;
+          .common-font-roboto {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 20px;
+            letter-spacing: -0.2px;
+          }
+        }
       }
     }
     .main-empty-state {
@@ -1286,6 +1350,8 @@
       letter-spacing: -0.48px;
       letter-spacing: -0.48px;
       margin-bottom: 10px;
+      // 긴 제목이 단어 중간에서 줄바꿈되지 않게 (로그인 KB국민인증서 안내 문구, 2026-11-17)
+      word-break: keep-all;
     }
 
     .account-sub-desc {
@@ -2181,6 +2247,11 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 
       .qr-timer-wrapper {
+        // QR 받기 전: 자리는 남기고 감춘다 (QR 을 받은 뒤 아래 카드가 움직이지 않게, 2026-11-17)
+        &.is-hidden {
+          visibility: hidden;
+        }
+
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2283,6 +2354,16 @@
               line-height: 20px; /* 142.857% */
               letter-spacing: -0.14px;
             }
+
+            // 글자 없이 아이콘만 (QR 받기 전, 2026-11-17)
+            &.is-icon-only {
+              padding: 6px;
+            }
+          }
+
+          // QR 받기 전: 유효시간 줄이 이어서 오므로 보통 QR 과 같은 아래 여백
+          &.is-before-issue {
+            margin-bottom: 28px;
           }
         }
       }
@@ -2364,6 +2445,17 @@
               font-size: 16px;
               font-style: normal;
               font-weight: 700;
+              line-height: 23px;
+              letter-spacing: -0.2px;
+            }
+
+            // 잔액을 숨기면 금액 대신 회색 '잔액숨김' (퍼블리싱 paymentQRShowHidden.html, 2026-11-17 시안)
+            .balance-hidden-text {
+              color: #838b94;
+              font-family: 'KBText';
+              font-size: 16px;
+              font-style: normal;
+              font-weight: 300;
               line-height: 23px;
               letter-spacing: -0.2px;
             }
@@ -3234,9 +3326,6 @@
     display: flex;
     flex-direction: column;
     padding: 0 24px;
-
-    :has(+ .fixed-bottom-dual-btn-wrapper) {
-    }
 
     .pay-complete-result-section {
       display: flex;
@@ -5627,7 +5716,7 @@
   box-sizing: border-box;
 
   .main-content {
-    padding: 24px 24px 0 24px;
+    padding: 16px 24px 0 24px;
     box-sizing: border-box;
   }
 
@@ -5640,7 +5729,7 @@
       font-size: 24px;
       font-style: normal;
       font-weight: 700;
-      line-height: 34px;
+      line-height: 33px; // 피그마 Title/Page Title_completed_bold (2026-12-08)
       letter-spacing: -0.48px;
       margin: 0;
     }
@@ -5649,7 +5738,12 @@
   .verification-form-container {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 24px; // 피그마 입력칸 사이 간격 (2026-12-08)
+
+    // 피그마 Caption_input: 20px 아이콘 영역 가운데 16px 아이콘, 4px 띄우고 문구 (공통 스타일은 다른 화면도 써서 이 화면만)
+    .common-error-message .icon-warning-red {
+      margin: 0 2px;
+    }
 
     .form-group-item {
       display: flex;
@@ -5953,10 +6047,6 @@
         &:active {
           background-color: rgba(255, 255, 255, 0.08);
           border-radius: 12px;
-        }
-
-        .icon-keypad-backspace {
-          // @include icon-style('icon_keypad_delete_24.svg', 24px);
         }
       }
     }
@@ -7068,7 +7158,8 @@ i[class^='icon-alarm-'] {
         .card-top-row {
           display: flex;
           justify-content: space-between;
-          align-items: center;
+          // 업종이 여러 줄이면 거리는 첫 줄 높이에 맞춘다
+          align-items: flex-start;
           margin-bottom: 12px;
 
           .merchant-category {
@@ -7080,9 +7171,23 @@ i[class^='icon-alarm-'] {
             font-weight: 300;
             line-height: 20px;
             letter-spacing: -0.14px;
+            // 스토리보드 0.8 234P 3번은 업종 줄 수 제한이 없어(말줄임은 주소만) 업종이 길면 줄바꿈한다.
+            // 예전에는 업종·거리가 함께 말줄임되어 개발폰에서 '위치정보...'로 잘렸다 (2026-11-17 사용자 요청)
+            min-width: 0;
+            overflow: visible;
+            white-space: normal;
+            text-overflow: clip;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
           }
 
+          // 거리('위치정보 없음' 등)는 줄이거나 말줄임하지 않고 항상 다 보인다
           .merchant-distance {
+            flex-shrink: 0;
+            margin-left: 12px;
+            overflow: visible;
+            white-space: nowrap;
+            text-overflow: clip;
             color: #484b51;
 
             font-family: 'KBText';
@@ -8155,6 +8260,47 @@ i[class^='icon-alarm-'] {
 
   .page-myinfo-container {
     padding: 16px 24px 20px 24px;
+    // 스토리보드 0.9 p208 1·2번: 왼쪽 이름(꺽쇠 → 거래내역 조회)·최근 접속, 오른쪽 알림 아이콘 (디자인 전 임시 모양)
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    .btn-myinfo-history {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      &:disabled {
+        cursor: default;
+      }
+      .icon-myinfo-arrow {
+        @include icon-style('icon_arrow_right_dark_20.svg', 20px);
+      }
+    }
+
+    .btn-myinfo-alarm {
+      position: relative;
+      display: inline-flex;
+      padding: 6px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      .icon-myinfo-alarm {
+        @include icon-style('icon_alarm.svg', 20px);
+      }
+      .icon-myinfo-alarm-noti {
+        position: absolute;
+        margin-left: 14px;
+        margin-top: -4px;
+        @include icon-style('icon_bullet_notification_6.svg', 6px);
+      }
+    }
 
     .page-myinfo-name {
       margin: 0 0 4px 0;
@@ -8207,8 +8353,7 @@ i[class^='icon-alarm-'] {
           align-items: flex-start;
           gap: 6px;
         }
-        .notice-label {
-        }
+
         .badge-dot {
           position: absolute;
           right: -12px;
@@ -8321,6 +8466,17 @@ i[class^='icon-alarm-'] {
           letter-spacing: -0.2px;
           .common-font-roboto {
             font-weight: 500;
+          }
+          // 공지사항 새 글 점 (0.8 위쪽 공지사항 아이콘 버튼의 .badge-dot 과 같은 모양, 0.9 p209 5번)
+          position: relative;
+          display: inline-flex;
+          align-items: flex-start;
+          gap: 6px;
+          .badge-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #f23f3f;
+            border-radius: 50%;
           }
         }
 
@@ -8961,6 +9117,22 @@ i[class^='icon-alarm-'] {
   display: flex;
   flex-direction: column;
 
+  // 스토리보드 0.9 p214 2-1 '예금 토큰 전자지갑 삭제' 텍스트 버튼 (디자인 전 임시 모양, 문구 글꼴 그대로 밑줄)
+  .btn-wallet-delete-link {
+    display: inline;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    // 피그마(연계 계좌 확인): 글꼴 기준 밑줄 위치, 글자 아래로 지나가도 끊지 않음
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-underline-position: from-font;
+    cursor: pointer;
+  }
+
   main {
     flex: 1;
     display: flex;
@@ -9464,7 +9636,11 @@ i[class^='icon-alarm-'] {
 
 // common.scss 의 [class^='page-'][class*='-KBB'] > main > section:last-child > :last-child (아래 여백 0) 가
 // 마지막 바우처 카드의 아래 안쪽 여백(18px)까지 없애 카드가 낮아 보였다 (2026-11-16 사용자 확인). 카드 여백을 되돌린다
-.KBB .page-voucher-status-KBB[class^='page-'][class*='-KBB'] > main > section.voucher-list-container > .voucher-card:last-child {
+.KBB
+  .page-voucher-status-KBB[class^='page-'][class*='-KBB']
+  > main
+  > section.voucher-list-container
+  > .voucher-card:last-child {
   padding-bottom: 18px;
 }
 
@@ -9473,6 +9649,29 @@ i[class^='icon-alarm-'] {
   background-color: #ffffff;
   display: flex;
   flex-direction: column;
+
+  // 스토리보드 0.9 p220 1번 '사용 가능 바우처 n개' (디자인 전 임시 모양, 목록 제목 글꼴에 맞춤)
+  .voucher-available-count {
+    margin: 0 0 16px 0;
+    color: var(--text-kbui-0226282-c, #26282c);
+    /* Contents/Body 02_light */
+    font-family: 'KBFG Text';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 23px; /* 143.75% */
+    letter-spacing: -0.32px;
+    .common-font-roboto {
+      color: var(--text-kbui-0226282-c, #26282c);
+      /* Number/Body 02_medium */
+      font-family: Roboto;
+      font-size: 17px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 23px;
+      letter-spacing: -0.34px;
+    }
+  }
 
   main {
     flex: 1;
@@ -9536,20 +9735,22 @@ i[class^='icon-alarm-'] {
         }
       }
 
+      // 피그마(내 바우처 현황): '보유 금액' 14px Light 진한 글자, 금액까지 8px, 금액과 '원' 사이 3px
       .card-balance {
         display: flex;
         justify-content: flex-end;
-        align-items: baseline;
-        gap: 2px;
+        align-items: center;
+        gap: 3px;
         margin-top: 20px;
 
         .balance-label {
-          color: #838b94;
-          font-size: 15px;
-          font-weight: 400;
-          line-height: 22px;
-          letter-spacing: -0.2px;
-          margin-right: 6px;
+          color: #26282c;
+          font-family: 'KBText';
+          font-size: 14px;
+          font-weight: 300;
+          line-height: 20px;
+          letter-spacing: -0.14px;
+          margin-right: 5px;
         }
 
         .balance-num {
@@ -9594,6 +9795,7 @@ i[class^='icon-alarm-'] {
         }
 
         .card-balance {
+          .balance-label,
           .balance-num,
           .balance-unit {
             color: #aab0b8;
@@ -10111,6 +10313,7 @@ i[class^='icon-alarm-'] {
               display: -webkit-box;
               -webkit-box-orient: vertical;
               -webkit-line-clamp: 2;
+              line-clamp: 2;
               overflow: hidden;
             }
           }
@@ -10959,10 +11162,6 @@ i[class^='icon-alarm-'] {
       gap: 6px;
       margin: 0;
 
-      .icon-kb-star {
-        // @include icon-style('icon_kb_star.svg', 24px);
-      }
-
       .logo-text {
         color: #26282c;
         font-family: 'KBText', sans-serif;
@@ -11569,5 +11768,28 @@ i[class^='icon-alarm-'] {
       line-height: 25px;
       letter-spacing: -0.2px;
     }
+  }
+}
+
+// ============================================================
+// **** 소상공인 환불 유형 선택 바텀시트 안내 문구 (스토리보드 0.9 p261 5번, 디자인 전 임시 모양)
+// ============================================================
+.bottom-sheet-content .refund-type-notice {
+  margin-top: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: #696e76;
+  font-family: 'KBText';
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  .icon-notice-bullet {
+    margin: 2px 0 0 2px;
+    display: inline-block;
+    @include icon-style('icon_input_caption_16.svg', 16px);
+    flex-shrink: 0;
   }
 }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>CBDC - APP</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <div class="page-qr-show-KBB">
+      <!-- 상단 빠른 링크 버튼 (공통 헤더 영역) -->
+      <header class="common-header">
+        <button type="button" class="btn-go-main">전자지갑 메인</button>
+      </header>
+
+      <main class="qr-show-main">
+        <!-- 탭 영역 (QR 스캔하기 / QR 보여주기) -->
+        <div class="qr-tab-container">
+          <button type="button" class="btn-qr-tab">QR 스캔하기</button>
+          <button type="button" class="btn-qr-tab active">QR 보여주기</button>
+        </div>
+
+        <!-- QR 카드 메인 컨테이너 -->
+        <section class="qr-show-card">
+          <!-- QR 코드 이미지 -->
+          <div class="qr-show-image-wrapper">
+            <i class="icon-qr-large" aria-label="QR코드"></i>
+          </div>
+
+          <!-- 유효시간 및 갱신 버튼 -->
+          <div class="qr-timer-wrapper">
+            <span class="timer-label">유효시간</span>
+            <span class="timer-time">02:00</span>
+            <button type="button" class="btn-timer-refresh" aria-label="유효시간 연장">
+              <i class="icon-refresh" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- 예금 토큰 잔액 카드 -->
+          <div class="qr-info-card">
+            <div class="qr-info-card-left">
+              <span class="card-label">예금 토큰 잔액</span>
+              <div class="balance-wrapper">
+                <!-- 잔액 숨김 상태: 금액 대신 '잔액숨김', 버튼 '보기' (스토리보드 0.8 65P 4-1·115P 4-2) -->
+                <span class="balance-hidden-text">잔액숨김</span>
+                <button type="button" class="btn-balance-toggle">보기</button>
+              </div>
+            </div>
+            <button type="button" class="btn-card-arrow" aria-label="전환 입금하기">
+              <i class="icon-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- 적용할 혜택 카드 -->
+          <div class="qr-info-card">
+            <div class="qr-info-card-left">
+              <span class="card-label">적용할 혜택</span>
+              <span class="card-value">적용 안 함</span>
+            </div>
+            <button type="button" class="btn-card-arrow" aria-label="적용할 혜택 선택하기">
+              <i class="icon-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- 이용안내 링크 -->
+          <div class="qr-show-guide-link">
+            <a href="javascript:void(0);" class="link-guide">QR 보여주기 이용안내</a>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

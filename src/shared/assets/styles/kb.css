@@ -483,6 +483,16 @@ th {
   background: #fff;
 }
 
+.common-header.common-header-fixed {
+  position: fixed;
+  z-index: 50;
+}
+
+.common-header-space {
+  height: 55px;
+  flex-shrink: 0;
+}
+
 .common-input-field {
   position: relative;
   width: 100%;
@@ -1615,7 +1625,7 @@ th {
 }
 .common-notice-accordion .notice-content-body .notice-bullet-list .bullet-main-item {
   position: relative;
-  padding-left: 11px;
+  padding-left: 12px;
   color: #484b51;
   font-family: "KBText";
   font-size: 15px;
@@ -1629,11 +1639,10 @@ th {
   content: "";
   position: absolute;
   left: 0;
-  top: 8px;
+  top: 9px;
   width: 3px;
   height: 3px;
-  background-color: #696e76;
-  border-radius: 50%;
+  background-color: #26282c;
 }
 .common-notice-accordion .notice-content-body .notice-bullet-list .bullet-main-item .bullet-sub-list {
   list-style: none;
@@ -1646,7 +1655,7 @@ th {
 }
 .common-notice-accordion .notice-content-body .notice-bullet-list .bullet-main-item .bullet-sub-list .bullet-sub-item {
   position: relative;
-  padding-left: 10px;
+  padding-left: 14px;
   color: var(--Colors-KB_UI_04, #696e76);
   /* Body/Body 4_Light */
   font-family: var(--Text, "KBText");
@@ -1658,10 +1667,13 @@ th {
   word-break: keep-all;
 }
 .common-notice-accordion .notice-content-body .notice-bullet-list .bullet-main-item .bullet-sub-list .bullet-sub-item::before {
-  content: "-";
+  content: "";
   position: absolute;
   left: 0;
-  top: 0;
+  top: 10px;
+  width: 6px;
+  height: 1px;
+  background-color: #696e76;
 }
 
 .common-quick-amount-group {
@@ -2211,6 +2223,11 @@ th {
   line-height: 20px;
   letter-spacing: -0.14px;
 }
+.page-main-KBB .main-content section.main-wallet-container .main-wallet-card-bottom .btn-main-wallet-voucher .main-wallet-link-voucher {
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+}
 .page-main-KBB .main-content section.main-wallet-container .main-wallet-card-bottom .btn-main-wallet-voucher .icon-main-wallet-arrow {
   display: inline-block;
   width: 20px;
@@ -2320,12 +2337,18 @@ th {
   line-height: var(--Body-3_Light-Line-Height, 21px); /* 140% */
   letter-spacing: var(--Body-3_Light-Tracking, -0.2px);
 }
+.page-main-KBB .main-content section.main-voucher-container .main-voucher-title .main-voucher-count {
+  color: var(--Colors-Point-Blue, #287eff);
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: -0.2px;
+}
 .page-main-KBB .main-content section.main-voucher-container .icon-main-voucher-arrow {
   flex-shrink: 0;
   display: inline-block;
-  width: 16px;
-  height: 16px;
-  background-image: url("../img/img-kb/icon_arrow_16.svg");
+  width: 20px;
+  height: 20px;
+  background-image: url("../img/img-kb/icon_arrow_right_20.svg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -2827,11 +2850,11 @@ th {
   color: #696e76;
   text-align: right;
   font-family: "Roboto";
-  font-size: 14px;
+  font-size: 15px;
   font-style: normal;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 20px;
-  letter-spacing: -0.14px;
+  letter-spacing: -0.2px;
 }
 .page-wallet-detail-KBB section.wallet-detail-container .wallet-detail-more-wrapper .icon-wallet-detail-more {
   display: inline-block;
@@ -2949,6 +2972,30 @@ th {
   font-weight: 300;
   line-height: 21px;
   letter-spacing: -0.3px;
+}
+.page-wallet-detail-KBB section.wallet-detail-action-container .wallet-detail-action-text {
+  display: flex;
+  justify-content: center;
+}
+.page-wallet-detail-KBB section.wallet-detail-action-container .wallet-detail-action-text .btn-wallet-detail-action-text {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #696e76;
+  font-family: "KBText";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 20px;
+  letter-spacing: -0.14px;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+  cursor: pointer;
+}
+.page-wallet-detail-KBB section.wallet-detail-action-container .wallet-detail-action-text .btn-wallet-detail-action-text.disabled, .page-wallet-detail-KBB section.wallet-detail-action-container .wallet-detail-action-text .btn-wallet-detail-action-text:disabled {
+  color: #aab0b8;
+  cursor: default;
 }
 .page-wallet-detail-KBB section.wallet-detail-action-container .wallet-detail-action-bottom .btn-wallet-detail-qr {
   display: flex;
@@ -3264,6 +3311,28 @@ th {
 }
 .page-wallet-detail-KBB section.wallet-detail-history-container .wallet-detail-history-item .wallet-detail-history-item-bottom {
   align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.page-wallet-detail-KBB section.wallet-detail-history-container .wallet-detail-history-item .wallet-detail-history-item-bottom .wallet-detail-history-balance {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 2px;
+  color: #696e76;
+  font-family: "KBText";
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: -0.2px;
+}
+.page-wallet-detail-KBB section.wallet-detail-history-container .wallet-detail-history-item .wallet-detail-history-item-bottom .wallet-detail-history-balance .common-font-roboto {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: -0.2px;
 }
 .page-wallet-detail-KBB section.wallet-detail-history-container .main-empty-state {
   display: flex;
@@ -3304,6 +3373,7 @@ th {
   letter-spacing: -0.48px;
   letter-spacing: -0.48px;
   margin-bottom: 10px;
+  word-break: keep-all;
 }
 .page-link-account-KBB .account-title-container .account-sub-desc {
   color: #484b51;
@@ -4116,6 +4186,9 @@ th {
   box-sizing: border-box;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
+.page-qr-show-KBB .qr-show-main .qr-show-card .qr-timer-wrapper.is-hidden {
+  visibility: hidden;
+}
 .page-qr-show-KBB .qr-show-main .qr-show-card .qr-timer-wrapper {
   display: flex;
   align-items: center;
@@ -4219,6 +4292,12 @@ th {
   line-height: 20px; /* 142.857% */
   letter-spacing: -0.14px;
 }
+.page-qr-show-KBB .qr-show-main .qr-show-card .qr-show-image-wrapper.is-expired .btn-qr-reissue.is-icon-only {
+  padding: 6px;
+}
+.page-qr-show-KBB .qr-show-main .qr-show-card .qr-show-image-wrapper.is-expired.is-before-issue {
+  margin-bottom: 28px;
+}
 .page-qr-show-KBB .qr-show-main .qr-show-card .qr-expired-message {
   display: flex;
   align-items: center;
@@ -4296,6 +4375,15 @@ th {
   font-size: 16px;
   font-style: normal;
   font-weight: 700;
+  line-height: 23px;
+  letter-spacing: -0.2px;
+}
+.page-qr-show-KBB .qr-show-main .qr-show-card .qr-info-card .qr-info-card-left .balance-wrapper .balance-hidden-text {
+  color: #838b94;
+  font-family: "KBText";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
   line-height: 23px;
   letter-spacing: -0.2px;
 }
@@ -7630,7 +7718,7 @@ th {
   box-sizing: border-box;
 }
 .page-verification-KBB .main-content {
-  padding: 24px 24px 0 24px;
+  padding: 16px 24px 0 24px;
   box-sizing: border-box;
 }
 .page-verification-KBB .verification-title-container {
@@ -7642,14 +7730,17 @@ th {
   font-size: 24px;
   font-style: normal;
   font-weight: 700;
-  line-height: 34px;
+  line-height: 33px;
   letter-spacing: -0.48px;
   margin: 0;
 }
 .page-verification-KBB .verification-form-container {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px;
+}
+.page-verification-KBB .verification-form-container .common-error-message .icon-warning-red {
+  margin: 0 2px;
 }
 .page-verification-KBB .verification-form-container .form-group-item {
   display: flex;
@@ -7916,6 +8007,7 @@ th {
   background-color: rgba(255, 255, 255, 0.08);
   border-radius: 12px;
 }
+
 .page-alarm-KBB {
   min-height: 100vh;
   background: #ffffff;
@@ -8994,7 +9086,7 @@ i[class^=icon-alarm-]::before {
 .page-merchant-KBB.page-merchant-list-mode .merchant-list-section .merchant-card-list .merchant-card-item .card-top-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   margin-bottom: 12px;
 }
 .page-merchant-KBB.page-merchant-list-mode .merchant-list-section .merchant-card-list .merchant-card-item .card-top-row .merchant-category {
@@ -9005,8 +9097,19 @@ i[class^=icon-alarm-]::before {
   font-weight: 300;
   line-height: 20px;
   letter-spacing: -0.14px;
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .page-merchant-KBB.page-merchant-list-mode .merchant-list-section .merchant-card-list .merchant-card-item .card-top-row .merchant-distance {
+  flex-shrink: 0;
+  margin-left: 12px;
+  overflow: visible;
+  white-space: nowrap;
+  text-overflow: clip;
   color: #484b51;
   font-family: "KBText";
   font-size: 14px;
@@ -10016,6 +10119,65 @@ i[class^=icon-alarm-]::before {
 }
 .page-settings-KBB .page-myinfo-container {
   padding: 16px 24px 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.page-settings-KBB .page-myinfo-container .btn-myinfo-history {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.page-settings-KBB .page-myinfo-container .btn-myinfo-history:disabled {
+  cursor: default;
+}
+.page-settings-KBB .page-myinfo-container .btn-myinfo-history .icon-myinfo-arrow {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url("../img/img-kb/icon_arrow_right_dark_20.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: middle;
+}
+.page-settings-KBB .page-myinfo-container .btn-myinfo-alarm {
+  position: relative;
+  display: inline-flex;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.page-settings-KBB .page-myinfo-container .btn-myinfo-alarm .icon-myinfo-alarm {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url("../img/img-kb/icon_alarm.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: middle;
+}
+.page-settings-KBB .page-myinfo-container .btn-myinfo-alarm .icon-myinfo-alarm-noti {
+  position: absolute;
+  margin-left: 14px;
+  margin-top: -4px;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-image: url("../img/img-kb/icon_bullet_notification_6.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: middle;
 }
 .page-settings-KBB .page-myinfo-container .page-myinfo-name {
   margin: 0 0 4px 0;
@@ -10182,6 +10344,18 @@ i[class^=icon-alarm-]::before {
 }
 .page-settings-KBB .page-list-container .page-list .page-item p .common-font-roboto {
   font-weight: 500;
+}
+.page-settings-KBB .page-list-container .page-list .page-item p {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.page-settings-KBB .page-list-container .page-list .page-item p .badge-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #f23f3f;
+  border-radius: 50%;
 }
 .page-settings-KBB .page-list-container .page-list .page-item button {
   background: transparent;
@@ -10751,6 +10925,19 @@ i[class^=icon-alarm-]::before {
   display: flex;
   flex-direction: column;
 }
+.page-linked-account-KBB .btn-wallet-delete-link {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+  cursor: pointer;
+}
 .page-linked-account-KBB main {
   flex: 1;
   display: flex;
@@ -11221,6 +11408,27 @@ i[class^=icon-alarm-]::before {
   display: flex;
   flex-direction: column;
 }
+.page-voucher-status-KBB .voucher-available-count {
+  margin: 0 0 16px 0;
+  color: var(--text-kbui-0226282-c, #26282c);
+  /* Contents/Body 02_light */
+  font-family: "KBFG Text";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 23px; /* 143.75% */
+  letter-spacing: -0.32px;
+}
+.page-voucher-status-KBB .voucher-available-count .common-font-roboto {
+  color: var(--text-kbui-0226282-c, #26282c);
+  /* Number/Body 02_medium */
+  font-family: Roboto;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 23px;
+  letter-spacing: -0.34px;
+}
 .page-voucher-status-KBB main {
   flex: 1;
   display: flex;
@@ -11278,17 +11486,18 @@ i[class^=icon-alarm-]::before {
 .page-voucher-status-KBB .voucher-list-container .voucher-card .card-balance {
   display: flex;
   justify-content: flex-end;
-  align-items: baseline;
-  gap: 2px;
+  align-items: center;
+  gap: 3px;
   margin-top: 20px;
 }
 .page-voucher-status-KBB .voucher-list-container .voucher-card .card-balance .balance-label {
-  color: #838b94;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 22px;
-  letter-spacing: -0.2px;
-  margin-right: 6px;
+  color: #26282c;
+  font-family: "KBText";
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 20px;
+  letter-spacing: -0.14px;
+  margin-right: 5px;
 }
 .page-voucher-status-KBB .voucher-list-container .voucher-card .card-balance .balance-num {
   color: #26282c;
@@ -11323,6 +11532,7 @@ i[class^=icon-alarm-]::before {
 .page-voucher-status-KBB .voucher-list-container .voucher-card.is-disabled .card-header .voucher-period {
   color: #aab0b8;
 }
+.page-voucher-status-KBB .voucher-list-container .voucher-card.is-disabled .card-balance .balance-label,
 .page-voucher-status-KBB .voucher-list-container .voucher-card.is-disabled .card-balance .balance-num,
 .page-voucher-status-KBB .voucher-list-container .voucher-card.is-disabled .card-balance .balance-unit {
   color: #aab0b8;
@@ -11771,6 +11981,7 @@ i[class^=icon-alarm-]::before {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
 }
 
@@ -13124,6 +13335,33 @@ i[class^=icon-alarm-]::before {
   font-weight: 300;
   line-height: 25px;
   letter-spacing: -0.2px;
+}
+
+.bottom-sheet-content .refund-type-notice {
+  margin-top: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: #696e76;
+  font-family: "KBText";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+}
+.bottom-sheet-content .refund-type-notice .icon-notice-bullet {
+  margin: 2px 0 0 2px;
+  display: inline-block;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-image: url("../img/img-kb/icon_input_caption_16.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: middle;
+  flex-shrink: 0;
 }
 
 /*# sourceMappingURL=kb.css.map */

@@ -18,38 +18,24 @@
     </header>
 
     <main>
-      <!-- 1. 사용자 정보 영역 -->
+      <!-- 1. 사용자 정보 영역 (0.9 208p 1번: 이름·꺽쇠 → 거래내역 조회 / 2번: 알림 아이콘 → 알림함, 새 알림 점) -->
       <section class="page-myinfo-container">
-        <p class="page-myinfo-name">김국민님</p>
-        <p class="page-myinfo-date">
-          <span>최근 접속</span>
-          <span class="common-font-roboto">24.08.08 13:21:23</span>
-        </p>
-      </section>
-
-      <!-- 2. 상단 3열 원형 퀵 메뉴 (28px 아이콘 + 10px 패딩) -->
-      <section class="page-account-container">
-        <div class="page-account-btn-wrapper">
-          <button type="button" class="page-account-btn-wallet">
-            <i></i>
-            <p>내 지갑 관리</p>
-          </button>
+        <div class="page-myinfo-left">
+          <p class="page-myinfo-name">
+            <button type="button" class="btn-myinfo-history" data-href="walletDetail.html">
+              김국민님
+              <i class="icon-myinfo-arrow" aria-hidden="true"></i>
+            </button>
+          </p>
+          <p class="page-myinfo-date">
+            <span>최근 접속</span>
+            <span class="common-font-roboto">2026.05.13 13:21:25</span>
+          </p>
         </div>
-        <div class="page-account-btn-wrapper">
-          <button type="button" class="page-account-btn-auth" data-href="auth_security.html">
-            <i></i>
-            <p>인증/보안</p>
-          </button>
-        </div>
-        <div class="page-account-btn-wrapper">
-          <button type="button" class="page-account-btn-notice" data-href="notice_list.html">
-            <i></i>
-            <p>
-              <span class="notice-label">공지사항</span>
-              <span class="badge-dot" aria-label="새 공지사항"></span>
-            </p>
-          </button>
-        </div>
+        <button type="button" class="btn-myinfo-alarm" aria-label="알림진입하기" data-href="notificationList.html">
+          <i class="icon-myinfo-alarm" aria-hidden="true"></i>
+          <i class="icon-myinfo-alarm-noti" aria-hidden="true"></i>
+        </button>
       </section>
 
       <!-- 구분선 -->
@@ -73,6 +59,15 @@
           </div>
           <div class="page-item" data-href="notification_setting.html">
             <p>알림 설정</p>
+            <button type="button" aria-label="이동"></button>
+          </div>
+          <div class="page-item" data-href="auth_security.html">
+            <p>인증/보안</p>
+            <button type="button" aria-label="이동"></button>
+          </div>
+          <!-- 사업자 계정이면 '사업자 정보 관리'(bizInfoManagement.html) -->
+          <div class="page-item" data-href="bizInfoRegistration1.html">
+            <p>사업자 계정으로 전환</p>
             <button type="button" aria-label="이동"></button>
           </div>
         </div>
@@ -99,10 +94,17 @@
       <!-- 구분선 -->
       <div class="divider-container" aria-hidden="true"></div>
 
-      <!-- 5. 고객 지원 섹션 -->
+      <!-- 5. 고객 지원 섹션 (0.9 209p 5번: 공지사항을 맨 앞에, 새 공지가 있으면 점) -->
       <section class="page-list-container">
         <p class="page-list-title">고객 지원</p>
         <div class="page-list">
+          <div class="page-item" data-href="notice_list.html">
+            <p>
+              <span class="notice-label">공지사항</span>
+              <span class="badge-dot" aria-label="새 공지사항"></span>
+            </p>
+            <button type="button" aria-label="이동"></button>
+          </div>
           <div class="page-item" data-href="faq_list.html">
             <p>자주 하는 질문</p>
             <button type="button" aria-label="이동"></button>
@@ -111,20 +113,20 @@
             <p><span class="common-font-roboto">1:1</span> <span>문의</span></p>
             <button type="button" aria-label="이동"></button>
           </div>
-          <div class="page-item" data-href="terms_pdf_popup.html">
-            <p>약관 및 이용 동의</p>
-            <button type="button" aria-label="이동"></button>
-          </div>
-          <div class="page-item" data-href="privacy_policy_list.html">
-            <p>개인정보처리방침</p>
-            <button type="button" aria-label="이동"></button>
-          </div>
         </div>
       </section>
     </main>
 
-    <!-- 6. 국민지갑 하단 푸터 -->
+    <!-- 6. 하단 푸터 (0.9 209p 6번: 개인정보처리방침(밑줄·굵게) | 위치기반서비스 | 이용약관, 고객센터).
+         208p 그림에만 있던 '국민지갑' 줄은 209p 그림·설명에 맞춰 뺐다 (2026-12-07 사용자 결정) -->
     <footer class="footer-bottom-page">
+      <div class="bottom-page-container">
+        <button type="button" class="is-strong" data-href="privacy_policy_list.html">개인정보처리방침</button>
+        <div class="divider" aria-hidden="true"></div>
+        <button type="button">위치기반서비스</button>
+        <div class="divider" aria-hidden="true"></div>
+        <button type="button" data-href="terms_pdf_popup.html">이용약관</button>
+      </div>
       <p class="customer-service">
         <span class="tel-info">고객센터:</span>
         <a href="tel:1588-9999" class="tel-link common-font-roboto">1588-9999</a>

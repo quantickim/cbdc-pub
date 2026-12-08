@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>CBDC - APP</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <!-- 소상공인 '환불 유형 선택' 바텀시트 (스토리보드 0.9 261p). 사업자 이용내역 상세 '환불하기' 터치 시 노출 -->
+    <!-- 0.8 의 '고객 환불을 진행하시겠어요?' 팝업(popCashReceiptCancel.html) 대신 쓴다 -->
+    <div class="bottom-sheet-overlay active">
+      <div class="bottom-sheet-container">
+        <!-- 1·2. 제목, 닫기 -->
+        <div class="bottom-sheet-header">
+          <h3 class="bottom-sheet-title">환불 유형 선택</h3>
+          <button type="button" class="btn-sheet-close" aria-label="닫기"></button>
+        </div>
+
+        <div class="bottom-sheet-content">
+          <ul class="select-menu-list">
+            <!-- 3. 이용자 지갑 QR 스캔 화면으로 -->
+            <li class="select-menu-item">
+              <button type="button" class="btn-menu-link" data-href="refundQRScan.html">QR로 환불하기</button>
+            </li>
+            <!-- 4. 지갑주소 입력 화면으로 -->
+            <li class="select-menu-item">
+              <button type="button" class="btn-menu-link" data-href="refundAddressBefore.html">지갑 주소로 환불하기</button>
+            </li>
+          </ul>
+          <!-- 5. 현금영수증을 발급한 거래일 때만 노출 -->
+          <div class="refund-type-notice">
+            <i class="icon-notice-bullet" aria-hidden="true"></i>
+            <span>현금영수증을 발급했을 경우 자동 취소됩니다.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="text/javascript" src="../../shared/assets/js/js-kb/app.js"></script>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

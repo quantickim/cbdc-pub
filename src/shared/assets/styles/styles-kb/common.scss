@@ -93,9 +93,6 @@ th {
   word-break: break-all;
   box-sizing: border-box;
 }
-span + span {
-  // margin-left: -4px; // 또는 -4px
-}
 .row-wrapper {
   display: flex;
   justify-content: space-between;
@@ -421,6 +418,18 @@ span + span {
     border: 1px solid #c6cbd0;
     background: #fff;
   }
+}
+// 앱 공통 헤더(국민지갑 메인·전자지갑 메인 버튼, widgets/navigation)는 화면을 스크롤해도 위에 고정한다 (2026-11-24 사용자 요청).
+// 스크롤하는 곳이 화면마다 달라(창, 당겨서 새로고침 영역) sticky 로는 고정되지 않는 화면이 있어 fixed 로 두고,
+// 헤더가 차지하던 높이만큼 빈 자리(.common-header-space)를 둔다.
+// z-index 는 전체 화면 팝업(Dialog 60~80)·바텀시트(1000) 아래가 되도록 50 (화면 안 요소는 30 이하)
+.common-header.common-header-fixed {
+  position: fixed;
+  z-index: 50;
+}
+.common-header-space {
+  height: 55px;
+  flex-shrink: 0;
 }
 // ============================================================
 // **** 인풋 공통 스타일
@@ -1623,9 +1632,10 @@ span + span {
       padding: 0;
       margin: 0;
 
+      // 피그마(연계 계좌 확인) bullet_square_3: 진한 3px 네모 점, 글자는 12px 들여쓰기 (2026-12-07 사용자 요청으로 전체 적용)
       .bullet-main-item {
         position: relative;
-        padding-left: 11px;
+        padding-left: 12px;
 
         color: #484b51;
 
@@ -1641,11 +1651,10 @@ span + span {
           content: '';
           position: absolute;
           left: 0;
-          top: 8px;
+          top: 9px;
           width: 3px;
           height: 3px;
-          background-color: #696e76;
-          border-radius: 50%;
+          background-color: #26282c;
         }
 
         .bullet-sub-list {
@@ -1657,9 +1666,10 @@ span + span {
           gap: 8px;
           margin-left: 1px;
 
+          // 피그마 bullet_dash_6: 6px 회색 가로줄, 글자는 14px 들여쓰기
           .bullet-sub-item {
             position: relative;
-            padding-left: 10px;
+            padding-left: 14px;
             color: var(--Colors-KB_UI_04, #696e76);
 
             /* Body/Body 4_Light */
@@ -1672,10 +1682,13 @@ span + span {
             word-break: keep-all;
 
             &::before {
-              content: '-';
+              content: '';
               position: absolute;
               left: 0;
-              top: 0;
+              top: 10px;
+              width: 6px;
+              height: 1px;
+              background-color: #696e76;
             }
           }
         }

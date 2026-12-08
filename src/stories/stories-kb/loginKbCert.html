@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>CBDC - APP</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <!-- 로그인 KB국민인증서 인증: 국민인증서 창 뒤에 보이는 화면. X 로 닫으면 이 화면이 보이고 [다음]을 누르면 다시 인증 -->
+    <!-- 연결 계좌 선택 화면(signupAccountSelect.html)의 공통 헤더·타이틀·하단 버튼 마크업을 그대로 쓴다 -->
+    <div class="page-link-account-KBB">
+      <!-- 상단 공통 헤더 (로그인 전이라 국민지갑 메인으로) -->
+      <header class="common-header">
+        <button type="button" class="btn-go-main">국민지갑 메인</button>
+      </header>
+
+      <main class="main-content">
+        <!-- 타이틀 섹션 -->
+        <section class="account-title-container">
+          <h2 class="account-main-title">KB국민인증서 <br />인증이 필요해요</h2>
+        </section>
+      </main>
+
+      <!-- 하단 고정 버튼 -->
+      <div class="fixed-bottom-btn-wrapper">
+        <button type="button" class="btn-confirm-bottom" id="btnKbCertNext">인증하기</button>
+      </div>
+    </div>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

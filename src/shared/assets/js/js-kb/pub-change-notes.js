@@ -1,181 +1,325 @@
 /**
- * 스토리보드 0.7을 반영하며 마크업·스타일·문구가 바뀐 퍼블 화면과 새로 만든 화면에 들어오면 바뀐 곳을 팝업으로 알려 준다.
+ * 스토리보드 0.9를 반영하며 마크업·스타일·문구가 바뀐 퍼블 화면과 새로 만든 화면에 들어오면 바뀐 곳을 팝업으로 알려 준다.
  * - 퍼블 목록(kbPubList.html)에서 파란 글씨로 표시한 화면과 같은 목록이다.
  * - 항목에 선택자가 있으면 누를 때 팝업을 닫고 그 부분을 잠깐 강조한다.
- * - [확인 완료]는 퍼블 목록의 체크박스와 같은 저장소(localStorage kbPubListChecked)에 저장한다.
+ * - [확인 완료]는 퍼블 목록의 체크박스와 같은 저장소(localStorage kbPubListChecked09)에 저장한다.
  * - 팝업을 닫은 뒤에는 오른쪽 아래 [바뀐 곳] 버튼으로 다시 연다.
  */
 (function () {
   // [문구, 강조할 선택자(없으면 생략)]
-  // 스토리보드 0.7(2026.10.19) 반영분만 표시한다 (마크업·스타일·문구가 바뀐 화면과 새로 만든 화면). 0.6까지 반영분 표시는 지웠다 (2026-10-28 사용자 요청).
-  var GO_MAIN = ['상단 [메인으로] → [전자지갑 메인] (0.7 공통 상단)', '.btn-go-main'];
-  var VOUCHER_HEADER = ['상단 [닫기](X) → [전자지갑 메인] (0.7 220p)', '.btn-go-main'];
-  var PAY_AMOUNT = [
-    '예금 토큰 잔액: \'결제 가능 금액\' 라벨 제거, 은행·지갑주소·잔액만 (0.7 98p)',
-    '.available-balance-wrapper',
-  ];
-  var PAY_BANK = ['예금 토큰 잔액 은행 표기 \'국민\' → \'KB국민\' (0.7 98p)', '.available-balance-wrapper'];
-  var REMIT_BANK = ['받는 분 은행 표기 \'국민\' → \'KB국민\' (0.7 138p)', '.remit-target-info'];
-  var REMIT_ADDRESS = ['받는 분 지갑 주소 가운데 \'-\' 표시 (예: 012345-67-890125, 0.7 138p)', '.target-account'];
-  var REFUND_AMOUNT = [
-    REMIT_ADDRESS,
-    ['송금 금액 입력과 같은 구성으로 맞춤 (앱은 같은 화면, 0.7 250p)', '.remit-amount-main'],
-    ['상단 송금 한도 안내 \'※ 1회 송금 한도 100만원, 1일 송금 한도 500만원\' 추가 (0.7 250p 4)', '.remit-limit-notice'],
-    ['입력 안내 \'얼마를 송금할까요?\' → \'얼마를 송금하시겠어요?\' (0.7 250p 1-1)', '.question-input'],
-    ['받는 분 은행 표기 \'국민\' → \'KB국민\' (0.7 250p)', '.remit-target-info'],
-  ];
-  var MAP_AREA = ['\'이 지역 검색\' → \'이 지역에서 검색\' (0.7 228p 5)', '.btn-search-this-area'];
-  var MAP_NAME = ['말풍선 사용처 명 최대 10글자, 넘으면 말줄임 (0.7 228p 7)', '.map-bubble-marker'];
-  var REFUND_ADDRESS_TITLE = ['제목 \'누구의 지갑으로 보낼까요?\' → \'누구에게 송금하시겠어요?\' (0.7 248p)', '.remit-address-title'];
-
-  var NOTI_RECEIVE = ['알림 타이틀 \'받기\' → \'받음\' (0.7 204p)', '.alarm-item-title'];
-
+  // 스토리보드 0.9(2026.11.25) 반영분만 표시한다. 0.7 반영분 표시는 지웠다 (2026-11-30 사용자 요청, 0.6 까지는 2026-10-28 에 지움).
   var NOTES = {
-    'bizHistoryDetail.html': [GO_MAIN],
-    'bizRegistrationCompleted.html': [GO_MAIN],
-    'historyDetailCashback.html': [
-      ['\'바우처 정보\' 줄 제거 (제목과 중복, 0.7 74p)', '.history-detail-info-list'],
-      ['버튼 \'바우처 상세 보기\' → \'바우처 자세히 보기\' (0.7 74p 3)', '.btn-outline-detail'],
-      ['하단 \'알려드립니다\' 추가 (0.7 74p 6, 문구는 73p 이용자 오프라인 결제)', '.common-notice-accordion'],
+    'auth_security.html': [["KB국민인증서 관리 설명 앞에 '스타뱅킹에서' (0.9 224p)", '.item-desc']],
+    'auto_charge_withdraw_setting.html': [
+      [
+        "자동 출금이 켜져 있으면 '현재 보유 한도 n원으로 이용 중이에요.' (천 단위 쉼표, 0.9 215p)",
+        '.auto-setting-list',
+      ],
     ],
-    'historyDetailOfframp.html': [
-      ['제목 \'스피카 나폴리 합정\' → \'토큰을 예금으로 전환\' (0.7 78p 1)', '.history-detail-title'],
-      ['연계계좌 은행 표기 \'국민\' → \'KB국민\' (0.7 78p)', '.history-detail-info-list'],
+    'bizHistoryDetail.html': [
+      [
+        "'환불하기' 터치 시 '환불 유형 선택' 바텀시트 (0.8 의 '고객 환불을 진행하시겠어요?' 팝업 대신, 0.9 260p 1번)",
+        "button[data-href='bottomSheetRefundType.html']",
+      ],
     ],
-    'historyDetailOnramp.html': [
-      ['제목 \'연동계좌에서 전환 입금\' → \'예금을 토큰으로 전환\' (0.7 77p 1)', '.history-detail-title'],
-      ['금액 항목 \'캐시백 금액\' → \'전환 입금 금액\' (0.7 77p 3)', '.history-detail-info-label'],
-      ['연계계좌 은행 표기 \'국민\' → \'KB국민\' (0.7 77p)', '.history-detail-info-list'],
+    'bizInfoManagement.html': [
+      ["항목 이름 '상호'·'성명'·'개업연월일' → '상호명'·'이름'·'개업일' (0.9 228p)", '.form-label'],
     ],
-    'inquiry_answer_before.html': [['상단 닫기(X) 헤더 → [전자지갑 메인] 공통 헤더 (0.7 234p)', '.btn-go-main']],
-    'inquiry_answer_complete.html': [
-      ['상단 닫기(X) 헤더 → [전자지갑 메인] 공통 헤더 (0.7 234p)', '.btn-go-main'],
-      ['답변 상태 \'답변 완료\' → \'답변완료\' (0.7 231p)', '.common-badge'],
-      ['답변완료 왼쪽 \'A.\' 제거 (0.7 234p 2)', '.answer-header'],
+    'bizWalletDetail.html': [
+      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
+      [
+        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
+        '연계계좌 번호: 피그마대로 Roboto 15px',
+        '.wallet-detail-action-top',
+      ],
+      ['거래금액 아래 그 거래를 반영한 잔액, 피그마대로 숫자 14px · 원 13px (0.9 80p 4번·83p)', '.wallet-detail-history-balance'],
     ],
-    'inquiry_category_bottom_sheet.html': [
-      ['유형에 \'환불\'·\'전환\' 추가, \'서비스이용\' → \'서비스 이용\' (0.7 232p)', '.select-menu-list'],
+    'bizWalletDetailModifyToast.html': [
+      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
+      [
+        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
+        '연계계좌 번호: 피그마대로 Roboto 15px',
+        '.wallet-detail-action-top',
+      ],
+      ['거래금액 아래 그 거래를 반영한 잔액, 피그마대로 숫자 14px · 원 13px (0.9 80p 4번·83p)', '.wallet-detail-history-balance'],
     ],
-    'inquiry_list.html': [['답변 상태 \'답변 준비중\'·\'답변 완료\' → \'답변준비중\'·\'답변완료\' (0.7 231p)', '.common-badge']],
-    'notificationLast.html': [GO_MAIN, NOTI_RECEIVE],
-    'notificationList.html': [GO_MAIN, NOTI_RECEIVE],
-    'notificationListDelete.html': [GO_MAIN, NOTI_RECEIVE],
-    'notificationIconList.html': [['아이콘 이름 \'받기\' → \'받음\' (0.7 204p)', '.icon-label']],
-    'paymentCertPassword.html': [GO_MAIN],
-    'paymentCompleteCashback.html': [GO_MAIN],
-    'paymentCompleteDefault.html': [GO_MAIN],
-    'paymentCompleteVoucher.html': [GO_MAIN],
-    'paymentConfirmCashback.html': [GO_MAIN],
-    'paymentConfirmDefault.html': [GO_MAIN],
-    'paymentConfirmSubsidy.html': [GO_MAIN],
-    'paymentQR.html': [GO_MAIN],
-    'paymentQRAmountAfter.html': [PAY_AMOUNT, PAY_BANK, GO_MAIN],
-    'paymentQRAmountBefore.html': [PAY_AMOUNT, PAY_BANK, GO_MAIN],
-    'paymentQRAmountOverBalance.html': [PAY_AMOUNT, PAY_BANK, GO_MAIN],
-    'paymentQRExpired.html': [GO_MAIN],
-    'paymentQRShow.html': [GO_MAIN],
+    'bottomSheetMyWalletQR.html': [["바텀시트 제목 '내 지갑 QR' → '내 지갑 주소 QR' (0.9 71p)", '.bottom-sheet-title']],
+    'bottomSheetRefundBankSelect.html': [
+      [
+        '참여 은행만 스토리보드 순서로: 국민 · 하나 · 부산 · 기업 · 신한 · 우리 · 경남 · 아이엠뱅크 · 농협 (수협·전북·케이뱅크·금융결제원 제외, 0.9 143p)',
+        '.bank-list-grid',
+      ],
+    ],
+    'bottomSheetRefundType.html': [
+      ['새 화면: 환불 유형 선택 바텀시트 (QR로 환불하기 / 지갑 주소로 환불하기, 0.9 261p)', '.select-menu-list'],
+      [
+        "현금영수증을 발급한 거래면 '현금영수증을 발급했을 경우 자동 취소됩니다.' (0.9 261p 5번)",
+        '.refund-type-notice',
+      ],
+    ],
+    'bottomSheetTransferBankSelect.html': [
+      [
+        '참여 은행만 스토리보드 순서로: 국민 · 하나 · 부산 · 기업 · 신한 · 우리 · 경남 · 아이엠뱅크 · 농협 (수협·전북·케이뱅크·금융결제원 제외, 0.9 143p)',
+        '.bank-list-grid',
+      ],
+    ],
+    'cashReceiptIssueComplete.html': [
+      [
+        "'환불하기' 터치 시 '환불 유형 선택' 바텀시트 (0.8 의 '고객 환불을 진행하시겠어요?' 팝업 대신, 0.9 260p 1번)",
+        "button[data-href='bottomSheetRefundType.html']",
+      ],
+    ],
+    'linked_account_info.html': [
+      [
+        "알려드립니다 문구 안 '예금 토큰 전자지갑 삭제'를 지갑 삭제 텍스트 버튼으로 (밑줄, 따옴표 제거, 0.9 214p 2-1번). 밑줄 위치는 피그마대로",
+        '.btn-wallet-delete-link',
+      ],
+      ["알려드립니다 문구 앞 점: 피그마대로 진한 3px 네모, 글자 12px 들여쓰기 (모든 안내 화면 공통)", '.bullet-main-item'],
+    ],
+    'main.html': [
+      ["카드 버튼 '송금' → '전환 입금' (터치 시 전환 입금 화면, 0.9 67p 5번)", '.btn-main-wallet-transfer'],
+      ["'내 지갑 QR 보기' → '내 지갑 주소 QR 보기' (0.9 67p 6번), 피그마대로 밑줄 글자·꺽쇠 없음", '.main-wallet-link-voucher'],
+      ["'내 바우처 확인' 뒤 사용 가능 바우처 개수, 피그마대로 파란 '[n]'·20px 꺽쇠, 0개면 숫자 없음 (0.9 68p 4번)", '.main-voucher-title'],
+      ["카드 오른쪽 알림 아이콘 제거, 지갑 설정(톱니바퀴)만 남김 (0.9 66p 3-2번 '제거')", '.main-wallet-right-wrapper'],
+    ],
+    'mainBiz.html': [
+      ["카드 버튼 '송금' → '전환 입금' (터치 시 전환 입금 화면, 0.9 67p 5번)", '.btn-main-wallet-transfer'],
+      ["'내 지갑 QR 보기' → '내 지갑 주소 QR 보기' (0.9 67p 6번), 피그마대로 밑줄 글자·꺽쇠 없음", '.main-wallet-link-voucher'],
+      ["'내 바우처 확인' 뒤 사용 가능 바우처 개수, 피그마대로 파란 '[n]'·20px 꺽쇠, 0개면 숫자 없음 (0.9 68p 4번)", '.main-voucher-title'],
+      ["카드 오른쪽 알림 아이콘 제거, 지갑 설정(톱니바퀴)만 남김 (0.9 66p 3-2번 '제거')", '.main-wallet-right-wrapper'],
+    ],
+    'mainCopyAccount.html': [
+      ["카드 버튼 '송금' → '전환 입금' (터치 시 전환 입금 화면, 0.9 67p 5번)", '.btn-main-wallet-transfer'],
+      ["'내 지갑 QR 보기' → '내 지갑 주소 QR 보기' (0.9 67p 6번), 피그마대로 밑줄 글자·꺽쇠 없음", '.main-wallet-link-voucher'],
+      ["'내 바우처 확인' 뒤 사용 가능 바우처 개수, 피그마대로 파란 '[n]'·20px 꺽쇠, 0개면 숫자 없음 (0.9 68p 4번)", '.main-voucher-title'],
+      ["카드 오른쪽 알림 아이콘 제거, 지갑 설정(톱니바퀴)만 남김 (0.9 66p 3-2번 '제거')", '.main-wallet-right-wrapper'],
+    ],
+    'mainEmpty.html': [
+      ["카드 버튼 '송금' → '전환 입금' (터치 시 전환 입금 화면, 0.9 67p 5번)", '.btn-main-wallet-transfer'],
+      ["'내 지갑 QR 보기' → '내 지갑 주소 QR 보기' (0.9 67p 6번), 피그마대로 밑줄 글자·꺽쇠 없음", '.main-wallet-link-voucher'],
+      ["'내 바우처 확인' 뒤 사용 가능 바우처 개수, 피그마대로 파란 '[n]'·20px 꺽쇠, 0개면 숫자 없음 (0.9 68p 4번)", '.main-voucher-title'],
+      ["카드 오른쪽 알림 아이콘 제거, 지갑 설정(톱니바퀴)만 남김 (0.9 66p 3-2번 '제거')", '.main-wallet-right-wrapper'],
+    ],
+    'mainTransactionRestricted.html': [
+      ["카드 버튼 '송금' → '전환 입금' (터치 시 전환 입금 화면, 0.9 67p 5번)", '.btn-main-wallet-transfer'],
+      ["'내 지갑 QR 보기' → '내 지갑 주소 QR 보기' (0.9 67p 6번), 피그마대로 밑줄 글자·꺽쇠 없음", '.main-wallet-link-voucher'],
+      ["'내 바우처 확인' 뒤 사용 가능 바우처 개수, 피그마대로 파란 '[n]'·20px 꺽쇠, 0개면 숫자 없음 (0.9 68p 4번)", '.main-voucher-title'],
+      ["카드 오른쪽 알림 아이콘 제거, 지갑 설정(톱니바퀴)만 남김 (0.9 66p 3-2번 '제거')", '.main-wallet-right-wrapper'],
+    ],
+    'paymentQRScanGuide.html': [
+      [
+        '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
+        '.common-tab-nav',
+      ],
+    ],
+    'paymentQRShowGuide.html': [
+      [
+        '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
+        '.common-tab-nav',
+      ],
+    ],
+    'popBizAccountModify.html': [["문구 '이미 이체한 건' → '이미 송금한 건' (0.9 228p)"]],
+    'popDeleteWalletComplete.html': [
+      [
+        "문구 '예금 토큰 전자지갑을 삭제했습니다.' → '전자지갑을 삭제했습니다.' (0.9 214p 5번)",
+        '.modal-dialog-description',
+      ],
+    ],
     'refundAddressBefore.html': [
-      ['연락처송금 버튼 제거, QR송금만 (0.7 248p)', '.remit-quick-actions'],
-      REFUND_ADDRESS_TITLE,
-      GO_MAIN,
+      [
+        "'알려드립니다' 추가: 지갑 주소 입력, QR송금, 송금 시 자동 충전 불가 안내 (0.9 142·143p)",
+        '.common-notice-accordion',
+      ],
     ],
-    'refundAddressError.html': [REFUND_ADDRESS_TITLE, GO_MAIN],
-    'refundAddressInputting.html': [REFUND_ADDRESS_TITLE, GO_MAIN],
-    'refundAmountBefore.html': REFUND_AMOUNT.concat([
-      ['송금 한도 영역 \'[잔액부족] 송금 가능 금액\' → \'송금 한도\' (0.7 250p 1)', '.available-amount-wrapper'],
-      GO_MAIN,
-    ]),
-    'refundAmountComplete.html': REFUND_AMOUNT.concat([
-      ['송금 한도 영역 \'[잔액부족] 송금 가능 금액\' → \'송금 한도\' (0.7 250p 1)', '.available-amount-wrapper'],
-      GO_MAIN,
-    ]),
-    'refundBalanceInsufficient.html': REFUND_AMOUNT.concat([
-      ['새 화면: 지갑 잔액 부족 시 \'지갑 잔액을 확인해주세요\' (자동 충전 안내 팝업 대신, 0.7 250p 1-2)', '.available-amount-wrapper'],
-    ]),
-    'refundConfirm.html': [
-      ['송금 금액 확인과 같은 구성으로 맞춤: 보내는·받는 은행 심볼, \'100,000원을 송금하시겠어요?\', 받는 분·전자지갑 주소 (0.7 251p)', '.main-content'],
-      ['받는 분 은행 표기 \'KB국민\' (0.7 251p)', '.target-account-wrapper'],
-      ['받는 분·전자지갑 주소 가운데 \'-\' 표시 (0.7 251p)', '.target-account-wrapper'],
-      GO_MAIN,
+    'refundAddressError.html': [
+      [
+        "'알려드립니다' 추가: 지갑 주소 입력, QR송금, 송금 시 자동 충전 불가 안내 (0.9 142·143p)",
+        '.common-notice-accordion',
+      ],
     ],
-    'refundDayLimitExceed.html': REFUND_AMOUNT.concat([
-      ['새 화면: 1일 송금 한도 초과 \'[1일 송금 한도 초과] 한도 5,000,000원\' (0.7 250p 1-2)', '.available-amount-wrapper'],
-    ]),
-    'refundHistoryDetail.html': [GO_MAIN],
-    'refundHistoryDetailBadge.html': [GO_MAIN],
-    'refundLimitExceed.html': REFUND_AMOUNT.concat([
-      ['한도 초과 문구 \'[한도초과] 송금 가능 금액\' → \'[1회 송금 한도 초과] 한도\' (0.7 250p 1-2)', '.available-amount-wrapper'],
-      GO_MAIN,
-    ]),
-    'refundQRScan.html': [GO_MAIN],
-    'refundTransferComplete.html': [
-      ['전자지갑 주소 은행 표기 \'국민\' → \'KB국민\' (0.7 255p)', '.convert-info-list'],
-      ['전자지갑 주소 가운데 \'-\' 표시 (0.7 255p)', '.convert-info-list'],
+    'refundAddressInputting.html': [
+      [
+        "'알려드립니다' 추가: 지갑 주소 입력, QR송금, 송금 시 자동 충전 불가 안내 (0.9 142·143p)",
+        '.common-notice-accordion',
+      ],
+      [
+        '추천 은행 칩에서 참여 은행이 아닌 수협·전북·케이뱅크·금융결제원 제거 (0.9 143p)',
+        '.quick-bank-scroll-container',
+      ],
+    ],
+    'refundAmountBefore.html': [
+      ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 265p)", '.remit-limit-notice'],
+    ],
+    'refundAmountComplete.html': [
+      ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 265p)", '.remit-limit-notice'],
+    ],
+    'refundBalanceInsufficient.html': [
+      ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 265p)", '.remit-limit-notice'],
+    ],
+    'refundDayLimitExceed.html': [
+      ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 265p)", '.remit-limit-notice'],
+    ],
+    'refundLimitExceed.html': [
+      ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 265p)", '.remit-limit-notice'],
     ],
     'setting_all.html': [
-      ['\'개인정보 처리방침\' → \'개인정보처리방침\' (0.7 208·209p)'],
-      ['\'개인정보처리방침\' → 개인정보처리방침 개정 목록 연결 (0.7 236p 1)', '.page-list-container'],
-      ['\'약관 및 이용 동의\' → 약관 및 이용 동의 팝업 연결 (0.7 235p 1)', '.page-list-container'],
+      [
+        '사용자 정보: 이름 옆 꺽쇠(누르면 거래내역 조회), 오른쪽 알림 아이콘·새 알림 점 (0.9 208p 1·2번)',
+        '.page-myinfo-container',
+      ],
+      ['위쪽 아이콘 버튼 3개(내 지갑 관리·인증/보안·공지사항) 제거 (0.9 208p)', '.page-myinfo-container'],
+      [
+        '설정: 연계계좌 확인 · 자동 충전/출금 설정 · 내 바우처 현황 · 알림 설정 · 인증/보안 · 사업자 계정으로 전환 (0.9 208p 3번)',
+        '.page-list-container',
+      ],
+      [
+        '고객 지원: 공지사항(새 공지 점) · 자주 하는 질문 · 1:1 문의, 약관·개인정보처리방침은 푸터로 (0.9 209p 5번)',
+        '.page-list-container:last-of-type',
+      ],
+      [
+        "푸터: 개인정보처리방침(밑줄·굵게) | 위치기반서비스 | 이용약관, 208p 그림의 '국민지갑' 줄은 209p 에 맞춰 뺌 (0.9 209p 6번)",
+        '.footer-bottom-page',
+      ],
     ],
-    'shopMapRotate1.html': [MAP_AREA, MAP_NAME],
-    'shopMapRotate2.html': [MAP_AREA, MAP_NAME],
-    'shopMapSearchEmpty.html': [MAP_AREA],
-    'shopMapSearchInput.html': [MAP_AREA, MAP_NAME],
-    'shopMapView.html': [MAP_AREA, MAP_NAME],
-    'simple_password_change_complete.html': [GO_MAIN],
-    'transferAmountConfirm.html': [
-      ['받는 분·전자지갑 주소 은행 표기 \'국민\' → \'KB국민\' (0.7 139p)', '.target-account-wrapper'],
-      ['받는 분·전자지갑 주소 가운데 \'-\' 표시 (0.7 139p)', '.target-account-wrapper'],
+    'signupAccountSelect.html': [
+      [
+        "알려드립니다 '연결할 수 있는 계좌만 노출됩니다.' 줄 제거 (연결 불가 계좌도 함께 노출, 0.9 48p 4번)",
+        '.common-notice-accordion',
+      ],
+      ["연결 불가 계좌 안내에 '법인/개인 사업자계좌' 추가 (0.9 48p 4번)", '.notice-bullet-list'],
     ],
-    'transferBalanceInsufficient.html': [REMIT_BANK, REMIT_ADDRESS],
-    'transferComplete.html': [
-      ['전자지갑 주소 은행 표기 \'국민\' → \'KB국민\' (0.7 143p)', '.convert-info-list'],
-      ['전자지갑 주소 가운데 \'-\' 표시 (0.7 143p)', '.convert-info-list'],
+    'terms_pdf_popup.html': [
+      [
+        "팝업 제목 '약관 및 이용 동의' → '서비스 이용약관 및 설명서' (메뉴 이름은 '이용약관', 0.9 250p)",
+        '.pdf-viewer-title',
+      ],
     ],
-    'transferDayLimitExceed.html': [REMIT_BANK, REMIT_ADDRESS],
-    'transferEmptyInput.html': [REMIT_BANK, REMIT_ADDRESS],
-    'transferInputting.html': [REMIT_BANK, REMIT_ADDRESS],
-    'transferLimitExceed.html': [REMIT_BANK, REMIT_ADDRESS],
-    'voucher_detail_cashback.html': [VOUCHER_HEADER],
-    'voucher_detail_expired.html': [VOUCHER_HEADER],
-    'voucher_detail_subsidy.html': [VOUCHER_HEADER],
-    'voucher_detail_subsidy_history.html': [
-      ['새 화면: 이용 내역 보조금 바우처 결제는 바우처명, 예금 토큰 결제는 사용처명, 바우처로만 결제하면 예금 토큰 \'0원\' (0.7 220p 5-1)', '.history-list'],
-      VOUCHER_HEADER,
+    'transferAddressInput.html': [
+      [
+        "'알려드립니다' 추가: 지갑 주소 입력, QR송금, 송금 시 자동 충전 불가 안내 (0.9 142·143p)",
+        '.common-notice-accordion',
+      ],
+      ["알려드립니다 첫 줄의 '단, …'을 아래 단계(대시) 줄로 (피그마)", '.bullet-sub-item'],
+      ['복사한 지갑 주소로 송금 배너 제거 (해당 기능 적용 불가, 0.9 142p 5번)', '.remit-quick-actions'],
     ],
-    'walletDetailEmpty.html': [['이용내역 없음 \'이용내역이 없어요.\' → \'최근에 이용한 내역이 없어요.\' (0.7 69p 4)', '.main-empty-state']],
-    'walletDetailSearchEmpty.html': [['새 화면: 검색 결과 없음 \'검색어 + 검색 결과가 없습니다.\' (0.7 69p 4)', '.main-empty-state']],
-    'popMainFraud.html': [['체크박스 \'오늘은 다시 보지 않기\' → \'오늘 하루 보지 않기\' (0.7 62p 1)', '.checkbox-text']],
-    'transferBankSelectError.html': [['오류 문구 \'입력하신 정보를…\' → \'입력한 정보를 다시 확인해주세요.\' (0.7 137p 2)', '.error-text']],
-    'bottomSheetTransferWalletAddress.html': [['제목 \'지갑주소\' → \'받는 분 전자지갑 주소 입력\' (0.7 140p 1)', '.bottom-sheet-title']],
-    'historyDetailBadge.html': [['거래 구분 \'받기\' → \'받음\' (0.7 72p)', '.common-badge']],
-    'cashReceiptIssueComplete.html': [
-      ['거래 구분 \'받기\' → \'받음\' (0.7 72p)', '.common-badge'],
-      ['\'현금영수증 발행을 요청했습니다.\' 토스트 추가 (0.7 243p 4)', '.common-toast-bottom'],
+    'transferAddressInputting.html': [
+      [
+        "'알려드립니다' 추가: 지갑 주소 입력, QR송금, 송금 시 자동 충전 불가 안내 (0.9 142·143p)",
+        '.common-notice-accordion',
+      ],
+      ["알려드립니다 첫 줄의 '단, …'을 아래 단계(대시) 줄로 (피그마)", '.bullet-sub-item'],
+      [
+        '추천 은행 칩에서 참여 은행이 아닌 수협·전북·케이뱅크·금융결제원 제거 (0.9 143p)',
+        '.quick-bank-scroll-container',
+      ],
     ],
-    'bottomSheetMyWalletQR.html': [['새 화면: 내 지갑 QR 바텀시트 \'상대방이 이 QR을 스캔하면 나에게 송금할 수 있어요.\' (0.7 61p)', '.wallet-qr-guide']],
-    'paymentProcessing.html': [['새 화면: 결제 진행 \'결제하는 중이에요\' (0.7 101p 1)', '.convert-progress-title']],
-    'popTransferRecipientLimit.html': [['새 화면: 받는 분 지갑 한도 초과·거래 제한 송금 실패 팝업 (0.7 142p 5)', '.modal-dialog-content']],
-    'terms_bottom_sheet_withdraw.html': [['새 화면: \'자동 출금을 이용하려면 동의가 필요해요\' 약관 동의 (0.7 216p 1-1)', '.bottom-sheet-title']],
-    'walletDetailBizDeleteToast.html': [['새 화면: 사업자 정보 삭제 후 \'사업자 정보를 삭제했습니다.\' 토스트 (0.7 92p 5-2)', '.common-toast-bottom']],
-    'bizWalletDetailModifyToast.html': [['새 화면: 사업자 정보 변경 후 \'사업자 정보를 변경했습니다.\' 토스트 (0.7 92p 6-2)', '.common-toast-bottom']],
-    'popSignupCreateCert.html': [['새 화면: KB국민인증서 미발급 안내 팝업 \'전자지갑을 만들려면 KB국민인증서가 필요해요.\' (0.7 36p 3)', '.modal-dialog-container']],
-    'popSignupKbWalletJoined.html': [['새 화면: 국민지갑 서비스 가입 완료 안내 팝업 \'국민지갑 서비스에 가입했어요\' (0.7 38p 2)', '.modal-dialog-container']],
-    'popSignupAccountUnavailable.html': [['새 화면: 사용 불가 계좌 안내 팝업 \'사용 불가한 계좌입니다. 다시 선택해주세요.\' (0.7 40p 7)', '.modal-dialog-container']],
-    'popSignupAccountPasswordExceed.html': [['새 화면: 계좌 비밀번호 인증 횟수 초과 시 연결 계좌 변경 안내 팝업 (0.7 44p 3)', '.modal-dialog-container']],
-    'privacy_policy_list.html': [
-      ['새 화면: 개인정보처리방침 개정 목록, 최신 개정이 맨 위 (0.7 236p 2)', '.policy-list'],
-      ['개정 항목 터치 → 개인정보처리방침 개정 팝업 (0.7 236p 2-1)', '.policy-list'],
+    'transferBalanceInsufficient.html': [
+      ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 144p)", '.remit-limit-notice'],
     ],
-    'privacy_policy_pdf_popup.html': [['새 화면: 개인정보처리방침 개정 팝업, 받아온 PDF 파일을 읽어 표시, 좌/우 넘김, \'개정사항 비교표 보기\' (0.7 237p 2)', '.modal-pdf-viewer .modal-dialog-container']],
-    'terms_pdf_popup.html': [['새 화면: 약관 및 이용 동의 팝업, 받아온 PDF 파일을 읽어 표시, 좌/우 넘김 (0.7 235p 2)', '.modal-pdf-viewer .modal-dialog-container']],
+    'transferBankSelectError.html': [
+      [
+        "'알려드립니다' 추가: 지갑 주소 입력, QR송금, 송금 시 자동 충전 불가 안내 (0.9 142·143p)",
+        '.common-notice-accordion',
+      ],
+    ],
+    'transferDayLimitExceed.html': [
+      ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 144p)", '.remit-limit-notice'],
+    ],
+    'transferEmptyInput.html': [
+      ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 144p)", '.remit-limit-notice'],
+    ],
+    'transferInputting.html': [
+      ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 144p)", '.remit-limit-notice'],
+    ],
+    'transferLimitExceed.html': [
+      ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 144p)", '.remit-limit-notice'],
+    ],
+    'usageGuideConvertToDeposit.html': [
+      ["새 화면: 이용안내 '예금 전환' 탭 (단계 그림은 디자인 전이라 글만, 0.9 232p)", '.qr-guide-main'],
+      [
+        '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
+        '.common-tab-nav',
+      ],
+    ],
+    'usageGuideConvertToToken.html': [
+      ["새 화면: 이용안내 '전환 입금' 탭 (단계 그림은 디자인 전이라 글만, 0.9 231p)", '.qr-guide-main'],
+      [
+        '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
+        '.common-tab-nav',
+      ],
+    ],
+    'usageGuideLimit.html': [
+      ["새 화면: 이용안내 '한도' 탭 (단계 그림은 디자인 전이라 글만, 0.9 235·236p)", '.qr-guide-main'],
+      [
+        '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
+        '.common-tab-nav',
+      ],
+    ],
+    'usageGuideRemittance.html': [
+      ["새 화면: 이용안내 '송금' 탭 (단계 그림은 디자인 전이라 글만, 0.9 233·234p)", '.qr-guide-main'],
+      [
+        '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
+        '.common-tab-nav',
+      ],
+    ],
+    'voucher_status_list.html': [
+      [
+        "맨 위 '사용 가능 바우처 n개' (사용기간 안이면서 잔액이 0원보다 큰 바우처, 0.9 220p 1번)",
+        '.voucher-available-count',
+      ],
+      ["카드 '보유 금액': 피그마대로 14px 진한 글자 (만료 바우처는 흐린 색)", '.voucher-card .balance-label'],
+    ],
+    'walletDetail.html': [
+      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
+      [
+        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
+        '연계계좌 번호: 피그마대로 Roboto 15px',
+        '.wallet-detail-action-top',
+      ],
+      ['거래금액 아래 그 거래를 반영한 잔액, 피그마대로 숫자 14px · 원 13px (0.9 80p 4번·83p)', '.wallet-detail-history-balance'],
+    ],
+    'walletDetailBizDeleteToast.html': [
+      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
+      [
+        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
+        '연계계좌 번호: 피그마대로 Roboto 15px',
+        '.wallet-detail-action-top',
+      ],
+      ['거래금액 아래 그 거래를 반영한 잔액, 피그마대로 숫자 14px · 원 13px (0.9 80p 4번·83p)', '.wallet-detail-history-balance'],
+    ],
+    'walletDetailEmpty.html': [
+      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
+      [
+        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
+        '연계계좌 번호: 피그마대로 Roboto 15px',
+        '.wallet-detail-action-top',
+      ],
+    ],
+    'walletDetailSearchEmpty.html': [
+      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
+      [
+        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
+        '연계계좌 번호: 피그마대로 Roboto 15px',
+        '.wallet-detail-action-top',
+      ],
+    ],
+    'walletTransactionRestricted.html': [
+      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
+      [
+        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
+        '연계계좌 번호: 피그마대로 Roboto 15px',
+        '.wallet-detail-action-top',
+      ],
+      ['거래금액 아래 그 거래를 반영한 잔액, 피그마대로 숫자 14px · 원 13px (0.9 80p 4번·83p)', '.wallet-detail-history-balance'],
+      ["거래제한 안내 문구 순서 '전환 입금/결제/송금/예금 전환 불가' (0.9 82p)", '.wallet-detail-token-status'],
+    ],
   };
 
   var file = decodeURIComponent(location.pathname.split('/').pop() || '');
   var notes = NOTES[file];
   if (!notes) return;
 
-  var STORE_KEY = 'kbPubListChecked';
+  var STORE_KEY = 'kbPubListChecked09'; // 0.9 반영분부터 새로 체크한다 (퍼블 목록과 같은 키)
   var readChecked = function () {
     try {
       return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {};

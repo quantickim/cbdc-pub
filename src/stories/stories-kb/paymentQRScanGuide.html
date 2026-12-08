@@ -17,14 +17,26 @@
         </button>
       </header>
 
-      <!-- **** 공통 탭 네비게이션 적용 -->
-      <nav class="common-tab-nav" aria-label="QR 안내 탭">
+      <!-- 이용안내 탭 6개: 화면 너비를 넘으면 좌우 스크롤, 누른 탭은 앞 탭이 조금 보이게 왼쪽으로 이동 (0.9 229·231p) -->
+      <nav class="common-tab-nav" aria-label="이용안내 탭">
         <ul class="common-tab-list">
           <li class="tab-item is-active">
-            <button type="button" class="tab-btn" aria-selected="true">QR 스캔하기</button>
+            <button type="button" class="tab-btn" aria-selected="true" data-href="paymentQRScanGuide.html">QR 스캔하기</button>
           </li>
           <li class="tab-item">
-            <button type="button" class="tab-btn" aria-selected="false">QR 보여주기</button>
+            <button type="button" class="tab-btn" aria-selected="false" data-href="paymentQRShowGuide.html">QR 보여주기</button>
+          </li>
+          <li class="tab-item">
+            <button type="button" class="tab-btn" aria-selected="false" data-href="usageGuideConvertToToken.html">전환 입금</button>
+          </li>
+          <li class="tab-item">
+            <button type="button" class="tab-btn" aria-selected="false" data-href="usageGuideConvertToDeposit.html">예금 전환</button>
+          </li>
+          <li class="tab-item">
+            <button type="button" class="tab-btn" aria-selected="false" data-href="usageGuideRemittance.html">송금</button>
+          </li>
+          <li class="tab-item">
+            <button type="button" class="tab-btn" aria-selected="false" data-href="usageGuideLimit.html">한도</button>
           </li>
         </ul>
       </nav>
@@ -61,5 +73,17 @@
         </section>
       </main>
     </div>
+    <script>
+      // 활성 탭이 보이도록 탭 줄을 옮긴다. 바로 앞 탭은 반쯤 보이게 남긴다 (0.9 231p 2번 탭 자동 스크롤, 앱과 같음)
+      // 글꼴을 다 불러온 뒤에 계산해야 탭 너비가 맞는다
+      window.addEventListener('load', function () {
+        var list = document.querySelector('.common-tab-list');
+        var active = list && list.querySelector('.tab-item.is-active');
+        if (!active) return;
+        var prev = active.previousElementSibling;
+        list.scrollLeft = Math.max(0, active.offsetLeft - list.offsetLeft - (prev ? prev.offsetWidth / 2 : 0));
+      });
+    </script>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
   </body>
 </html>
