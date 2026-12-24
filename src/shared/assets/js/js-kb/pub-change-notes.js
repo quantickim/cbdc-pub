@@ -9,7 +9,10 @@
   // [문구, 강조할 선택자(없으면 생략)]
   // 스토리보드 0.9(2026.11.25) 반영분만 표시한다. 0.7 반영분 표시는 지웠다 (2026-11-30 사용자 요청, 0.6 까지는 2026-10-28 에 지움).
   var NOTES = {
-    'auth_security.html': [["KB국민인증서 관리 설명 앞에 '스타뱅킹에서' (0.9 224p)", '.item-desc']],
+    'auth_security.html': [
+      ["KB국민인증서 관리 설명 앞에 '스타뱅킹에서' (0.9 224p)", '.item-desc'],
+      ["피그마(인증/보안): 설명 줄바꿈 '…생체,' / '…잔액을' 뒤", '.item-desc'],
+    ],
     'auto_charge_withdraw_setting.html': [
       [
         "자동 출금이 켜져 있으면 '현재 보유 한도 n원으로 이용 중이에요.' (천 단위 쉼표, 0.9 215p)",
@@ -22,9 +25,6 @@
         "button[data-href='bottomSheetRefundType.html']",
       ],
     ],
-    'bizInfoManagement.html': [
-      ["항목 이름 '상호'·'성명'·'개업연월일' → '상호명'·'이름'·'개업일' (0.9 228p)", '.form-label'],
-    ],
     'bizWalletDetail.html': [
       ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
       [
@@ -34,16 +34,6 @@
       ],
       ['거래금액 아래 그 거래를 반영한 잔액, 피그마대로 숫자 14px · 원 13px (0.9 80p 4번·83p)', '.wallet-detail-history-balance'],
     ],
-    'bizWalletDetailModifyToast.html': [
-      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
-      [
-        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
-        '연계계좌 번호: 피그마대로 Roboto 15px',
-        '.wallet-detail-action-top',
-      ],
-      ['거래금액 아래 그 거래를 반영한 잔액, 피그마대로 숫자 14px · 원 13px (0.9 80p 4번·83p)', '.wallet-detail-history-balance'],
-    ],
-    'bottomSheetMyWalletQR.html': [["바텀시트 제목 '내 지갑 QR' → '내 지갑 주소 QR' (0.9 71p)", '.bottom-sheet-title']],
     'bottomSheetRefundBankSelect.html': [
       [
         '참여 은행만 스토리보드 순서로: 국민 · 하나 · 부산 · 기업 · 신한 · 우리 · 경남 · 아이엠뱅크 · 농협 (수협·전북·케이뱅크·금융결제원 제외, 0.9 143p)',
@@ -76,36 +66,6 @@
       ],
       ["알려드립니다 문구 앞 점: 피그마대로 진한 3px 네모, 글자 12px 들여쓰기 (모든 안내 화면 공통)", '.bullet-main-item'],
     ],
-    'main.html': [
-      ["카드 버튼 '송금' → '전환 입금' (터치 시 전환 입금 화면, 0.9 67p 5번)", '.btn-main-wallet-transfer'],
-      ["'내 지갑 QR 보기' → '내 지갑 주소 QR 보기' (0.9 67p 6번), 피그마대로 밑줄 글자·꺽쇠 없음", '.main-wallet-link-voucher'],
-      ["'내 바우처 확인' 뒤 사용 가능 바우처 개수, 피그마대로 파란 '[n]'·20px 꺽쇠, 0개면 숫자 없음 (0.9 68p 4번)", '.main-voucher-title'],
-      ["카드 오른쪽 알림 아이콘 제거, 지갑 설정(톱니바퀴)만 남김 (0.9 66p 3-2번 '제거')", '.main-wallet-right-wrapper'],
-    ],
-    'mainBiz.html': [
-      ["카드 버튼 '송금' → '전환 입금' (터치 시 전환 입금 화면, 0.9 67p 5번)", '.btn-main-wallet-transfer'],
-      ["'내 지갑 QR 보기' → '내 지갑 주소 QR 보기' (0.9 67p 6번), 피그마대로 밑줄 글자·꺽쇠 없음", '.main-wallet-link-voucher'],
-      ["'내 바우처 확인' 뒤 사용 가능 바우처 개수, 피그마대로 파란 '[n]'·20px 꺽쇠, 0개면 숫자 없음 (0.9 68p 4번)", '.main-voucher-title'],
-      ["카드 오른쪽 알림 아이콘 제거, 지갑 설정(톱니바퀴)만 남김 (0.9 66p 3-2번 '제거')", '.main-wallet-right-wrapper'],
-    ],
-    'mainCopyAccount.html': [
-      ["카드 버튼 '송금' → '전환 입금' (터치 시 전환 입금 화면, 0.9 67p 5번)", '.btn-main-wallet-transfer'],
-      ["'내 지갑 QR 보기' → '내 지갑 주소 QR 보기' (0.9 67p 6번), 피그마대로 밑줄 글자·꺽쇠 없음", '.main-wallet-link-voucher'],
-      ["'내 바우처 확인' 뒤 사용 가능 바우처 개수, 피그마대로 파란 '[n]'·20px 꺽쇠, 0개면 숫자 없음 (0.9 68p 4번)", '.main-voucher-title'],
-      ["카드 오른쪽 알림 아이콘 제거, 지갑 설정(톱니바퀴)만 남김 (0.9 66p 3-2번 '제거')", '.main-wallet-right-wrapper'],
-    ],
-    'mainEmpty.html': [
-      ["카드 버튼 '송금' → '전환 입금' (터치 시 전환 입금 화면, 0.9 67p 5번)", '.btn-main-wallet-transfer'],
-      ["'내 지갑 QR 보기' → '내 지갑 주소 QR 보기' (0.9 67p 6번), 피그마대로 밑줄 글자·꺽쇠 없음", '.main-wallet-link-voucher'],
-      ["'내 바우처 확인' 뒤 사용 가능 바우처 개수, 피그마대로 파란 '[n]'·20px 꺽쇠, 0개면 숫자 없음 (0.9 68p 4번)", '.main-voucher-title'],
-      ["카드 오른쪽 알림 아이콘 제거, 지갑 설정(톱니바퀴)만 남김 (0.9 66p 3-2번 '제거')", '.main-wallet-right-wrapper'],
-    ],
-    'mainTransactionRestricted.html': [
-      ["카드 버튼 '송금' → '전환 입금' (터치 시 전환 입금 화면, 0.9 67p 5번)", '.btn-main-wallet-transfer'],
-      ["'내 지갑 QR 보기' → '내 지갑 주소 QR 보기' (0.9 67p 6번), 피그마대로 밑줄 글자·꺽쇠 없음", '.main-wallet-link-voucher'],
-      ["'내 바우처 확인' 뒤 사용 가능 바우처 개수, 피그마대로 파란 '[n]'·20px 꺽쇠, 0개면 숫자 없음 (0.9 68p 4번)", '.main-voucher-title'],
-      ["카드 오른쪽 알림 아이콘 제거, 지갑 설정(톱니바퀴)만 남김 (0.9 66p 3-2번 '제거')", '.main-wallet-right-wrapper'],
-    ],
     'paymentQRScanGuide.html': [
       [
         '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
@@ -116,13 +76,6 @@
       [
         '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
         '.common-tab-nav',
-      ],
-    ],
-    'popBizAccountModify.html': [["문구 '이미 이체한 건' → '이미 송금한 건' (0.9 228p)"]],
-    'popDeleteWalletComplete.html': [
-      [
-        "문구 '예금 토큰 전자지갑을 삭제했습니다.' → '전자지갑을 삭제했습니다.' (0.9 214p 5번)",
-        '.modal-dialog-description',
       ],
     ],
     'refundAddressBefore.html': [
@@ -149,18 +102,28 @@
     ],
     'refundAmountBefore.html': [
       ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 265p)", '.remit-limit-notice'],
+      ["한도 안내 문구 앞 '※' 기호 삭제 (2026-12-10 요청)", '.remit-limit-notice'],
+      ["금액 숫자 Roboto 30px, 'KB국민' 영문 KBFG (2026-12-11 요청)", '.remit-target-info'],
     ],
     'refundAmountComplete.html': [
       ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 265p)", '.remit-limit-notice'],
+      ["한도 안내 문구 앞 '※' 기호 삭제 (2026-12-10 요청)", '.remit-limit-notice'],
+      ["금액 숫자 Roboto 30px, 'KB국민' 영문 KBFG (2026-12-11 요청)", '.remit-target-info'],
     ],
     'refundBalanceInsufficient.html': [
       ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 265p)", '.remit-limit-notice'],
+      ["한도 안내 문구 앞 '※' 기호 삭제 (2026-12-10 요청)", '.remit-limit-notice'],
+      ["금액 숫자 Roboto 30px, 'KB국민' 영문 KBFG (2026-12-11 요청)", '.remit-target-info'],
     ],
     'refundDayLimitExceed.html': [
       ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 265p)", '.remit-limit-notice'],
+      ["한도 안내 문구 앞 '※' 기호 삭제 (2026-12-10 요청)", '.remit-limit-notice'],
+      ["금액 숫자 Roboto 30px, 'KB국민' 영문 KBFG (2026-12-11 요청)", '.remit-target-info'],
     ],
     'refundLimitExceed.html': [
       ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 265p)", '.remit-limit-notice'],
+      ["한도 안내 문구 앞 '※' 기호 삭제 (2026-12-10 요청)", '.remit-limit-notice'],
+      ["금액 숫자 Roboto 30px, 'KB국민' 영문 KBFG (2026-12-11 요청)", '.remit-target-info'],
     ],
     'setting_all.html': [
       [
@@ -180,13 +143,8 @@
         "푸터: 개인정보처리방침(밑줄·굵게) | 위치기반서비스 | 이용약관, 208p 그림의 '국민지갑' 줄은 209p 에 맞춰 뺌 (0.9 209p 6번)",
         '.footer-bottom-page',
       ],
-    ],
-    'signupAccountSelect.html': [
-      [
-        "알려드립니다 '연결할 수 있는 계좌만 노출됩니다.' 줄 제거 (연결 불가 계좌도 함께 노출, 0.9 48p 4번)",
-        '.common-notice-accordion',
-      ],
-      ["연결 불가 계좌 안내에 '법인/개인 사업자계좌' 추가 (0.9 48p 4번)", '.notice-bullet-list'],
+      ["피그마(설정_지갑 설정): 사용자 정보 아래 회색 띠 없음, 알림 점 위치, 최근 접속일시 KB 글꼴", '.page-myinfo-container'],
+      ['피그마: 푸터 배경 #f7f7f8·위 구분선·여백 24px, 고객센터 번호 Roboto 15px 밑줄, 저작권 12px', '.footer-bottom-page'],
     ],
     'terms_pdf_popup.html': [
       [
@@ -215,6 +173,8 @@
     ],
     'transferBalanceInsufficient.html': [
       ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 144p)", '.remit-limit-notice'],
+      ["한도 안내 문구 앞 '※' 기호 삭제 (2026-12-10 요청)", '.remit-limit-notice'],
+      ["금액 숫자 Roboto 30px, 'KB국민' 영문 KBFG (2026-12-11 요청)", '.remit-target-info'],
     ],
     'transferBankSelectError.html': [
       [
@@ -224,39 +184,65 @@
     ],
     'transferDayLimitExceed.html': [
       ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 144p)", '.remit-limit-notice'],
+      ["한도 안내 문구 앞 '※' 기호 삭제 (2026-12-10 요청)", '.remit-limit-notice'],
+      ["금액 숫자 Roboto 30px, 'KB국민' 영문 KBFG (2026-12-11 요청)", '.remit-target-info'],
     ],
     'transferEmptyInput.html': [
       ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 144p)", '.remit-limit-notice'],
+      ["한도 안내 문구 앞 '※' 기호 삭제 (2026-12-10 요청)", '.remit-limit-notice'],
+      ["금액 숫자 Roboto 30px, 'KB국민' 영문 KBFG (2026-12-11 요청)", '.remit-target-info'],
     ],
     'transferInputting.html': [
       ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 144p)", '.remit-limit-notice'],
+      ["한도 안내 문구 앞 '※' 기호 삭제 (2026-12-10 요청)", '.remit-limit-notice'],
+      ["금액 숫자 Roboto 30px, 'KB국민' 영문 KBFG (2026-12-11 요청)", '.remit-target-info'],
     ],
     'transferLimitExceed.html': [
       ["한도 안내 문구 금액 표기 '100만원·500만원' → '1,000,000원·5,000,000원' (0.9 144p)", '.remit-limit-notice'],
+      ["한도 안내 문구 앞 '※' 기호 삭제 (2026-12-10 요청)", '.remit-limit-notice'],
+      ["금액 숫자 Roboto 30px, 'KB국민' 영문 KBFG (2026-12-11 요청)", '.remit-target-info'],
     ],
     'usageGuideConvertToDeposit.html': [
-      ["새 화면: 이용안내 '예금 전환' 탭 (단계 그림은 디자인 전이라 글만, 0.9 232p)", '.qr-guide-main'],
+      ["새 화면: 이용안내 '예금 전환' 탭 (0.9 232p)", '.qr-guide-main'],
+      [
+        '피그마(이용안내_예금 전환): 단계별 그림 5장, 제목 번호 뒤 띄어쓰기 없음, 2단계는 한 문단 안 줄바꿈',
+        '.step-visual-box',
+      ],
       [
         '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
         '.common-tab-nav',
       ],
     ],
     'usageGuideConvertToToken.html': [
-      ["새 화면: 이용안내 '전환 입금' 탭 (단계 그림은 디자인 전이라 글만, 0.9 231p)", '.qr-guide-main'],
+      ["새 화면: 이용안내 '전환 입금' 탭 (0.9 231p)", '.qr-guide-main'],
+      [
+        '피그마(이용안내_전환 입금): 단계별 그림 5장, 제목 번호 뒤 띄어쓰기 없음, 2단계·TIP 은 한 문단 안 줄바꿈',
+        '.step-visual-box',
+      ],
       [
         '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
         '.common-tab-nav',
       ],
     ],
     'usageGuideLimit.html': [
-      ["새 화면: 이용안내 '한도' 탭 (단계 그림은 디자인 전이라 글만, 0.9 235·236p)", '.qr-guide-main'],
+      ["새 화면: 이용안내 '한도' 탭 (0.9 235·236p)", '.qr-guide-main'],
+      [
+        '피그마(이용안내_한도): 단계별 그림 6장, 제목 번호 뒤 띄어쓰기 없음, 문장 사이는 문단 안 줄바꿈',
+        '.step-visual-box',
+      ],
+      ["6단계: '·' 목록, 둘째 줄부터 '·' 뒤에 맞춰 들여 쓰기, 목록 사이 8px", '.dot-step-desc'],
       [
         '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
         '.common-tab-nav',
       ],
     ],
     'usageGuideRemittance.html': [
-      ["새 화면: 이용안내 '송금' 탭 (단계 그림은 디자인 전이라 글만, 0.9 233·234p)", '.qr-guide-main'],
+      ["새 화면: 이용안내 '송금' 탭 (0.9 233·234p)", '.qr-guide-main'],
+      [
+        '피그마(이용안내_송금): 단계별 그림 7장, 제목 번호 뒤 띄어쓰기 없음, 단계 설명은 한 문단으로 이어 씀',
+        '.step-visual-box',
+      ],
+      ["유의사항: '·' 목록, 둘째 줄부터 '·' 뒤에 맞춰 들여 쓰기, 목록 사이 8px", '.dot-step-desc'],
       [
         '이용안내 탭 6개: QR 스캔하기 · QR 보여주기 · 전환 입금 · 예금 전환 · 송금 · 한도 (0.9 229p)',
         '.common-tab-nav',
@@ -268,50 +254,6 @@
         '.voucher-available-count',
       ],
       ["카드 '보유 금액': 피그마대로 14px 진한 글자 (만료 바우처는 흐린 색)", '.voucher-card .balance-label'],
-    ],
-    'walletDetail.html': [
-      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
-      [
-        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
-        '연계계좌 번호: 피그마대로 Roboto 15px',
-        '.wallet-detail-action-top',
-      ],
-      ['거래금액 아래 그 거래를 반영한 잔액, 피그마대로 숫자 14px · 원 13px (0.9 80p 4번·83p)', '.wallet-detail-history-balance'],
-    ],
-    'walletDetailBizDeleteToast.html': [
-      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
-      [
-        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
-        '연계계좌 번호: 피그마대로 Roboto 15px',
-        '.wallet-detail-action-top',
-      ],
-      ['거래금액 아래 그 거래를 반영한 잔액, 피그마대로 숫자 14px · 원 13px (0.9 80p 4번·83p)', '.wallet-detail-history-balance'],
-    ],
-    'walletDetailEmpty.html': [
-      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
-      [
-        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
-        '연계계좌 번호: 피그마대로 Roboto 15px',
-        '.wallet-detail-action-top',
-      ],
-    ],
-    'walletDetailSearchEmpty.html': [
-      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
-      [
-        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
-        '연계계좌 번호: 피그마대로 Roboto 15px',
-        '.wallet-detail-action-top',
-      ],
-    ],
-    'walletTransactionRestricted.html': [
-      ["상단 오른쪽 '내 지갑 설정'(더보기) 버튼 제거, 바텀시트 없음 (0.9 76p 3번·79p)", '.wallet-detail-account-info'],
-      [
-        "기능 버튼: 전환 입금 · 결제 · 송금 한 줄, 아래 '예금 전환' 밑줄 글자 버튼(피그마), 'QR로 결제하기' 버튼 제거 (0.9 76p 4~7번)",
-        '연계계좌 번호: 피그마대로 Roboto 15px',
-        '.wallet-detail-action-top',
-      ],
-      ['거래금액 아래 그 거래를 반영한 잔액, 피그마대로 숫자 14px · 원 13px (0.9 80p 4번·83p)', '.wallet-detail-history-balance'],
-      ["거래제한 안내 문구 순서 '전환 입금/결제/송금/예금 전환 불가' (0.9 82p)", '.wallet-detail-token-status'],
     ],
   };
 

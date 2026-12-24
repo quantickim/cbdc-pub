@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>국민지갑 My알림 푸시설정 - 예금 토큰 전자지갑 푸시알림 동의</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <!-- 국민지갑 My알림 푸시설정 (피그마 'FAL21100_My알림_푸시설정' 5889:114777).
+         예금 토큰 전자지갑 요소는 동의 목록 세 번째 줄이고, 나머지는 위치를 보여 주려고 시안대로 넣은 국민지갑 푸시설정 화면이다 -->
+    <div class="page-entry-kbwallet-KBB is-push">
+      <!-- 앱바 + '국민지갑 메인' 버튼 -->
+      <header class="entry-kbwallet-push-header">
+        <div class="app-bar">
+          <button type="button" class="btn-back" aria-label="뒤로"></button>
+          <h1 class="app-title">푸시설정</h1>
+          <div class="app-icons">
+            <button type="button" class="btn-home" aria-label="홈"></button>
+            <button type="button" class="btn-menu" aria-label="메뉴"></button>
+          </div>
+        </div>
+        <div class="web-view-bar">
+          <button type="button" class="btn-wallet-main">국민지갑 메인</button>
+        </div>
+      </header>
+
+      <!-- 안내 -->
+      <div class="entry-kbwallet-push-msg">
+        <i class="push-msg-img" aria-hidden="true"></i>
+        <p class="push-msg-title">유용한 정보를<br />실시간으로 받아보세요</p>
+        <p class="push-msg-desc">푸시알림 동의하시면 쿠폰발행・국민비서 등<br />실시간으로 안내 받으실 수 있어요</p>
+      </div>
+
+      <hr class="push-divider" />
+      <ul class="entry-kbwallet-push-list">
+        <li class="push-item">
+          <span class="push-label is-main">국민지갑 푸시알림 동의</span>
+          <button
+            type="button"
+            class="push-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="국민지갑 푸시알림 동의"
+          ></button>
+        </li>
+        <li class="push-item">
+          <span class="push-label">스타포인트 푸시알림 동의</span>
+          <button
+            type="button"
+            class="push-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="스타포인트 푸시알림 동의"
+          ></button>
+        </li>
+        <li class="push-item">
+          <span class="push-label">예금 토큰 전자지갑 푸시알림 동의</span>
+          <button
+            type="button"
+            class="push-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="예금 토큰 전자지갑 푸시알림 동의"
+          ></button>
+        </li>
+      </ul>
+
+      <hr class="push-divider" />
+
+      <!-- 알려드립니다 (펼친 상태) -->
+      <section class="entry-kbwallet-push-inform">
+        <button type="button" class="inform-title" aria-expanded="true">알려드립니다</button>
+        <ul class="inform-list">
+          <li>
+            스타뱅킹 알림(Push) 동의를 하지 않으시는 경우<br />국민지갑에서 제공하는 알림(Push)을 받으실 수 없습니다.
+          </li>
+        </ul>
+      </section>
+    </div>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

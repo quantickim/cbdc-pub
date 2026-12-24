@@ -25,8 +25,10 @@
                   <div class="main-wallet-title-wrapper">
                     <div class="main-wallet-title-content">
                       <span class="main-wallet-title">내 지갑</span>
-                      <!-- <span class="main-wallet-badge-shop">사업자</span> -->
-                      <!-- <span class="main-wallet-status">거래제한</span> -->
+                      <!-- 상태 배지: 소상공인 '사업자', 중지된 지갑 '거래제한'. 둘 다면 '사업자' 다음 '거래제한' (스토리보드 0.9 63p, 피그마 메인_홈 5889:39130).
+                           해당하지 않으면 배지 없음 (예전 mainBiz.html·mainTransactionRestricted.html 을 여기로 합침) -->
+                      <span class="main-wallet-badge-shop">사업자</span>
+                      <span class="main-wallet-status">거래제한</span>
                     </div>
                     <div class="main-wallet-account-wrapper">
                       <p class="main-wallet-account" id="userWalletAccount">012345-67-890156</p>
@@ -43,7 +45,6 @@
                 </div>
               </div>
               <div class="main-wallet-token-container">
-                <span class="main-wallet-token-name">예금 토큰</span>
                 <span class="main-wallet-token-balance">719,000<span class="main-wallet-token-won">원</span></span>
                 <span class="btn-main-wallet-token-toggle">숨김</span>
                 <!-- <span class="btn-main-wallet-token-toggle">보기</span> -->

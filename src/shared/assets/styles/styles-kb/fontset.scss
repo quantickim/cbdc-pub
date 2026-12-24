@@ -83,6 +83,27 @@
     url('../fonts/fonts-kb/kbfg_text_b.woff') format('woff');
 }
 
+// KBTextKr: 영문·숫자도 Roboto 로 바꾸지 않는 KBFG Text (위 KBText 는 영문·숫자가 Roboto).
+// 피그마에서 'KB국민'처럼 영문까지 KBFG Text 로 그린 곳에만 쓴다 (송금 금액 입력 받는 분 은행, 2026-12-11 사용자 요청)
+@font-face {
+  font-family: 'KBTextKr';
+  font-style: normal;
+  font-weight: 300 400;
+  font-display: swap;
+  src:
+    url('../fonts/fonts-kb/kbfg_text_l.woff2') format('woff2'),
+    url('../fonts/fonts-kb/kbfg_text_l.woff') format('woff');
+}
+@font-face {
+  font-family: 'KBTextKr';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src:
+    url('../fonts/fonts-kb/kbfg_text_b.woff2') format('woff2'),
+    url('../fonts/fonts-kb/kbfg_text_b.woff') format('woff');
+}
+
 // KBText 안의 숫자·영문과 숫자 사이 기호(, - . / :)는 Roboto 로 보여 준다 (2026-10-30 요청)
 // - 같은 글꼴·굵기의 @font-face 가 unicode-range 로 겹치면 나중에 적은 것이 먼저 쓰이므로 KBText 정의 뒤에 둔다
 // - KBText Light(300·400) → Roboto Regular, Bold(500·600·700) → Roboto Medium

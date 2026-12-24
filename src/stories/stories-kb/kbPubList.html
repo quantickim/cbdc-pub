@@ -12,11 +12,7 @@
       <div class="content">
         <div class="sub-desc">
           <h4>KB 퍼블리싱 목록</h4>
-          <p class="pub-update-legend">
-            체크박스·파란 글씨: 스토리보드 0.9(2026.11.25)를 반영하며 마크업·스타일·문구가 바뀐 화면과 새로 만든 화면
-            (50개). 화면에 들어가면 바뀐 곳을 팝업으로 보여 주고, 팝업의 [확인 완료]도 이 체크와 같아요. 체크 여부는 이
-            브라우저에 저장돼요. 0.7 반영분 표시는 지웠어요.
-          </p>
+          <p class="pub-update-legend"></p>
         </div>
 
         <!-- 0. 피그마 디자인 대기 (docs/storyboard-v0.9-pending.md 2번, 2026-12-07 사용자 요청: 피그마 보고 반영할 화면을 맨 위에 모음).
@@ -26,65 +22,10 @@
           <ul>
             <li>
               <p>
-                2-1 이용안내 단계별 그림 ('○○ 화면 활용', 강조 문구) - 전환 입금 · 0.9 p231~236
-                <span>usageGuideConvertToToken.html · 지금: 단계 제목·설명 글만, 그림 없음</span>
-              </p>
-              <a href="./usageGuideConvertToToken.html" class="btn arr-right">
-                <span></span>
-              </a>
-            </li>
-            <li>
-              <p>
-                2-1 이용안내 단계별 그림 - 예금 전환 · 0.9 p231~236
-                <span>usageGuideConvertToDeposit.html · 지금: 단계 제목·설명 글만, 그림 없음</span>
-              </p>
-              <a href="./usageGuideConvertToDeposit.html" class="btn arr-right">
-                <span></span>
-              </a>
-            </li>
-            <li>
-              <p>
-                2-1 이용안내 단계별 그림 - 송금 · 0.9 p231~236
-                <span>usageGuideRemittance.html · 지금: 단계 제목·설명 글만, 그림 없음</span>
-              </p>
-              <a href="./usageGuideRemittance.html" class="btn arr-right">
-                <span></span>
-              </a>
-            </li>
-            <li>
-              <p>
-                2-1 이용안내 단계별 그림 - 한도 · 0.9 p231~236
-                <span>usageGuideLimit.html · 지금: 단계 제목·설명 글만, 그림 없음</span>
-              </p>
-              <a href="./usageGuideLimit.html" class="btn arr-right">
-                <span></span>
-              </a>
-            </li>
-            <li>
-              <p>
                 2-2 이용안내 6개 탭 줄 (좌우 스크롤, 앞 탭 일부 노출 자동 스크롤) · 0.9 p229·231
                 <span>paymentQRScanGuide.html (이용안내 6개 화면 공통) · 지금: 기존 QR 안내 탭 스타일로 6개 탭</span>
               </p>
               <a href="./paymentQRScanGuide.html" class="btn arr-right">
-                <span></span>
-              </a>
-            </li>
-            <li>
-              <p>
-                2-3 지갑 설정 사용자 정보 영역 (이름 옆 꺽쇠, 오른쪽 알림 아이콘·새 알림 점) · 0.9 p208 1·2번
-                <span>setting_all.html · 지금: 메인 카드 알림 아이콘·화살표 아이콘으로 임시 배치</span>
-              </p>
-              <a href="./setting_all.html" class="btn arr-right">
-                <span></span>
-              </a>
-            </li>
-            <li>
-              <p>
-                2-4 지갑 설정 목록·Footer (설정 6개, 공지사항 새 글 점, 국민지갑 · 개인정보처리방침 | 위치기반서비스 |
-                이용약관) · 0.9 p208·209
-                <span>setting_all.html · 지금: 기존 setting_all.html 목록·푸터 스타일</span>
-              </p>
-              <a href="./setting_all.html" class="btn arr-right">
                 <span></span>
               </a>
             </li>
@@ -101,67 +42,177 @@
           </ul>
         </div>
 
+        <!-- 진입 영역 (스토리보드 0.9 27~36p, 2026-12-09 피그마). 스타뱅킹·국민지갑 화면 안에 들어가는 예금 토큰 전자지갑 요소만
+             퍼블로 만들어 전달한다 (앱 개발 없음). 국민지갑 것은 stories-kbwallet 세트로도 전달 -->
+        <div class="pub-list">
+          <h4>진입 영역 (스타뱅킹·국민지갑)</h4>
+          <ul>
+            <li>
+              <p>
+                스타뱅킹 기본홈 목록형 - 상단배너 1·퀵메뉴
+                <span>entryStarHomeList.html</span>
+              </p>
+              <a href="./entryStarHomeList.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                스타뱅킹 기본홈 목록형 - 상단배너 2
+                <span>entryStarHomeListBanner2.html</span>
+              </p>
+              <a href="./entryStarHomeListBanner2.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                스타뱅킹 기본홈 목록형 - 계좌 펼침 (예금 토큰 전자지갑 행)
+                <span>entryStarHomeListOpen.html</span>
+              </p>
+              <a href="./entryStarHomeListOpen.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                스타뱅킹 기본홈 목록형 - 대표계좌 카드 (예금 토큰 전자지갑)
+                <span>entryStarHomeListRepCard.html</span>
+              </p>
+              <a href="./entryStarHomeListRepCard.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                스타뱅킹 간편홈 - 예금 토큰 전자지갑 메뉴 카드 (스타포인트 대표계좌)
+                <span>entryStarSimpleHome.html</span>
+              </p>
+              <a href="./entryStarSimpleHome.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                스타뱅킹 간편홈 - 예금 토큰 전자지갑 대표계좌 카드
+                <span>entryStarSimpleHomeCbdc.html</span>
+              </p>
+              <a href="./entryStarSimpleHomeCbdc.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                스타뱅킹 알림함 - 예금토큰 자동전환 알림
+                <span>entryStarNotiList.html</span>
+              </p>
+              <a href="./entryStarNotiList.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                스타뱅킹 알림함 (스타뱅킹 UI 버전) - 예금토큰 전자지갑 알림
+                <span>entryStarNotiListUi.html</span>
+              </p>
+              <a href="./entryStarNotiListUi.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                스타뱅킹 - 결제 시 예금 토큰 가입 필수 팝업
+                <span>popEntryStarJoinRequired.html</span>
+              </p>
+              <a href="./popEntryStarJoinRequired.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                국민지갑 홈 메인 - 예금 토큰 아이콘·툴팁 (홈 전체)
+                <span>entryKbWalletHome.html</span>
+              </p>
+              <a href="./entryKbWalletHome.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                국민지갑 홈 메인 탭형 - 예금토큰 탭·영역 (홈 전체)
+                <span>entryKbWalletHomeTab.html</span>
+              </p>
+              <a href="./entryKbWalletHomeTab.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                국민지갑 My알림 - 가입 완료 알림
+                <span>entryKbWalletNotiList.html</span>
+              </p>
+              <a href="./entryKbWalletNotiList.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                국민지갑 푸시설정 - 예금 토큰 전자지갑 푸시알림 동의
+                <span>entryKbWalletPushSetting.html</span>
+              </p>
+              <a href="./entryKbWalletPushSetting.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                국민지갑 - 스타뱅킹 앱 전환 팝업
+                <span>popEntryKbWalletStarOnly.html</span>
+              </p>
+              <a href="./popEntryKbWalletStarOnly.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
         <!-- 1. 메인 -->
         <div class="pub-list">
           <h4>메인</h4>
           <ul>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"><input type="checkbox" class="pub-update-check" />메인</label>
+                메인
                 <span>main.html</span>
               </p>
               <a href="./main.html" class="btn arr-right">
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />메인 - 최근 이용내역 없음</label
-                >
+                메인 - 최근 이용내역 없음
                 <span>mainEmpty.html</span>
               </p>
               <a href="./mainEmpty.html" class="btn arr-right">
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />메인 - 지갑 주소 복사 토스트</label
-                >
+                메인 - 지갑 주소 복사 토스트
                 <span>mainCopyAccount.html</span>
               </p>
               <a href="./mainCopyAccount.html" class="btn arr-right">
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />메인 - 내 지갑 주소 QR 바텀시트</label
-                >
+                메인 - 내 지갑 주소 QR 바텀시트
                 <span>bottomSheetMyWalletQR.html</span>
               </p>
               <a href="./bottomSheetMyWalletQR.html" class="btn arr-right">
-                <span></span>
-              </a>
-            </li>
-            <li class="is-updated">
-              <p>
-                <label class="pub-name"><input type="checkbox" class="pub-update-check" />메인 - 거래제한</label>
-                <span>mainTransactionRestricted.html</span>
-              </p>
-              <a href="./mainTransactionRestricted.html" class="btn arr-right">
-                <span></span>
-              </a>
-            </li>
-            <li class="is-updated">
-              <p>
-                <label class="pub-name"><input type="checkbox" class="pub-update-check" />메인 - 사업자</label>
-                <span>mainBiz.html</span>
-              </p>
-              <a href="./mainBiz.html" class="btn arr-right">
                 <span></span>
               </a>
             </li>
@@ -171,6 +222,42 @@
                 <span>popMainFraud.html</span>
               </p>
               <a href="./popMainFraud.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                메인 - 주요 공지 팝업 (오늘 하루 보지 않기)
+                <span>popMainNoticeToday.html</span>
+              </p>
+              <a href="./popMainNoticeToday.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                메인 - 주요 공지 팝업 (다시 보지 않기)
+                <span>popMainNoticeNever.html</span>
+              </p>
+              <a href="./popMainNoticeNever.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                메인 - 주요 공지 팝업 (보지 않기 두 가지)
+                <span>popMainNoticeBoth.html</span>
+              </p>
+              <a href="./popMainNoticeBoth.html" class="btn arr-right">
+                <span></span>
+              </a>
+            </li>
+            <li>
+              <p>
+                메인 - 주요 공지 팝업 (보지 않기 없음, 항상 띄움)
+                <span>popMainNoticeAlways.html</span>
+              </p>
+              <a href="./popMainNoticeAlways.html" class="btn arr-right">
                 <span></span>
               </a>
             </li>
@@ -244,12 +331,9 @@
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />회원가입 - 연결 계좌 선택</label
-                >
-                <span>signupAccountSelect.html</span>
+                회원가입 - 연결 계좌 선택<span>signupAccountSelect.html</span>
               </p>
               <a href="./signupAccountSelect.html" class="btn arr-right">
                 <span></span>
@@ -361,20 +445,18 @@
         <div class="pub-list">
           <h4>지갑 및 이용내역</h4>
           <ul>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"><input type="checkbox" class="pub-update-check" />내 지갑 상세</label>
+                내 지갑 상세
                 <span>walletDetail.html</span>
               </p>
               <a href="./walletDetail.html" class="btn arr-right">
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />내 지갑 상세 - 이용내역 없음</label
-                >
+                내 지갑 상세 - 이용내역 없음
                 <span>walletDetailEmpty.html</span>
               </p>
               <a href="./walletDetailEmpty.html" class="btn arr-right">
@@ -382,11 +464,9 @@
               </a>
             </li>
 
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />내 지갑 상세 - 검색 결과 없음</label
-                >
+                내 지갑 상세 - 검색 결과 없음
                 <span>walletDetailSearchEmpty.html</span>
               </p>
               <a href="./walletDetailSearchEmpty.html" class="btn arr-right">
@@ -420,11 +500,9 @@
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />전자지갑 삭제 팝업 - 삭제 완료</label
-                >
+                전자지갑 삭제 팝업 - 삭제 완료
                 <span>popDeleteWalletComplete.html</span>
               </p>
               <a href="./popDeleteWalletComplete.html" class="btn arr-right">
@@ -449,11 +527,9 @@
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />내 지갑 상세 - 거래제한</label
-                >
+                내 지갑 상세 - 거래제한
                 <span>walletTransactionRestricted.html</span>
               </p>
               <a href="./walletTransactionRestricted.html" class="btn arr-right">
@@ -639,9 +715,9 @@
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"><input type="checkbox" class="pub-update-check" />사업자 - 정보 관리</label>
+                사업자 - 정보 관리
                 <span>bizInfoManagement.html</span>
               </p>
               <a href="./bizInfoManagement.html" class="btn arr-right">
@@ -657,33 +733,27 @@
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />사업자 - 정보 변경 확인 팝업</label
-                >
+                사업자 - 정보 변경 확인 팝업
                 <span>popBizAccountModify.html</span>
               </p>
               <a href="./popBizAccountModify.html" class="btn arr-right">
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />사업자 정보 삭제 완료 - 내 지갑 관리 토스트</label
-                >
+                사업자 정보 삭제 완료 - 내 지갑 관리 토스트
                 <span>walletDetailBizDeleteToast.html</span>
               </p>
               <a href="./walletDetailBizDeleteToast.html" class="btn arr-right">
                 <span></span>
               </a>
             </li>
-            <li class="is-updated">
+            <li>
               <p>
-                <label class="pub-name"
-                  ><input type="checkbox" class="pub-update-check" />사업자 정보 변경 완료 - 내 지갑 관리 토스트</label
-                >
+                사업자 정보 변경 완료 - 내 지갑 관리 토스트
                 <span>bizWalletDetailModifyToast.html</span>
               </p>
               <a href="./bizWalletDetailModifyToast.html" class="btn arr-right">

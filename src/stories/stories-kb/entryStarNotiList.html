@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>스타뱅킹 알림함 - 예금토큰 자동전환 알림</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <!-- 스타뱅킹 알림함 (피그마 '알림함 - 기획 버전' 5889:122880).
+         예금 토큰 전자지갑 요소는 오늘 두 번째 알림 '예금토큰자동전환'이고, 나머지는 위치를 보여 주려고 시안대로 넣은 알림함 화면이다.
+         안심송금 받는 분 이름은 예시 이름(김국민)으로 바꿨다 -->
+    <div class="page-entry-star-KBB is-noti">
+      <!-- 앱바 -->
+      <header class="entry-star-noti-header">
+        <div class="app-bar">
+          <button type="button" class="btn-back" aria-label="뒤로"></button>
+          <h1 class="app-title">알림함</h1>
+          <div class="app-icons">
+            <button type="button" class="icon-home" aria-label="홈"></button>
+            <button type="button" class="icon-menu" aria-label="전체메뉴"></button>
+          </div>
+        </div>
+      </header>
+
+      <nav class="noti-tabs">
+        <button type="button">공공알림</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button type="button" class="is-cert">인증내역</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button type="button" class="is-message">문자/알림톡</button>
+      </nav>
+
+      <div class="noti-sorting">
+        <button type="button" class="sort-filter">
+          <span class="sort-text">최근 1개월<i class="bullet" aria-hidden="true"></i>전체</span>
+        </button>
+        <button type="button" class="sort-setting">설정</button>
+      </div>
+
+      <div class="entry-star-noti-list">
+        <section>
+          <h2 class="noti-date">
+            오늘<span class="date"><span class="num">3.14</span>화</span>
+          </h2>
+          <ul class="noti-items">
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-safe" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head">
+                  <strong class="noti-title">안심송금신청</strong>
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body">
+                  <p class="noti-text">김국민님에게 안심송금을 정상적으로 신청했어요.</p>
+                  <button type="button" class="btn-share" aria-label="공유">
+                    <i class="icon-share" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </li>
+            <!-- 예금 토큰 전자지갑 알림: 예금토큰 자동전환 -->
+            <li class="entry-star-noti-item is-cbdc">
+              <span class="noti-icon" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head">
+                  <strong class="noti-title">예금토큰자동전환</strong>
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body">
+                  <p class="noti-text">예금토큰 1,000,000원이 정상적으로 충전됐어요.</p>
+                  <button type="button" class="btn-share" aria-label="공유">
+                    <i class="icon-share" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </li>
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-account" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head is-transfer">
+                  <strong class="noti-title"
+                    >입금<span class="noti-amount is-in"><span class="num">124,900</span>원</span></strong
+                  >
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-transfer">
+                  <p class="noti-name">이베스트투자증권</p>
+                  <p class="noti-account">367801-0*-***567400990</p>
+                  <button type="button" class="btn-share" aria-label="공유">
+                    <i class="icon-share" aria-hidden="true"></i>
+                  </button>
+                  <p class="noti-balance">
+                    잔액<span><span class="num">10,000,000,000</span>원</span>
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-account" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head is-transfer">
+                  <strong class="noti-title"
+                    >출금<span class="noti-amount is-out"><span class="num">12,000</span>원</span></strong
+                  >
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-transfer">
+                  <p class="noti-name">김국민</p>
+                  <p class="noti-account">367801-0*-***567400990</p>
+                  <button type="button" class="btn-share" aria-label="공유">
+                    <i class="icon-share" aria-hidden="true"></i>
+                  </button>
+                  <p class="noti-balance">
+                    잔액<span><span class="num">10,000,000,000</span>원</span>
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-wallet" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head">
+                  <strong class="noti-title">국민지갑</strong>
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-info">
+                  <p class="noti-sub">주민등록증 모바일 확인서비스</p>
+                  <p>김*민님 주민등록증을 등록하셨네요! 이제 일상생활에서 다양하게 이용해보세요.</p>
+                </div>
+              </div>
+            </li>
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-account" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head is-transfer">
+                  <strong class="noti-title"
+                    >출금<span class="noti-amount is-out"><span class="num">12,000</span>원</span></strong
+                  >
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-transfer">
+                  <p class="noti-name">김국민</p>
+                  <p class="noti-account">367801-0*-***567400990</p>
+                  <button type="button" class="btn-share" aria-label="공유">
+                    <i class="icon-share" aria-hidden="true"></i>
+                  </button>
+                  <p class="noti-balance">
+                    잔액<span><span class="num">10,000,000,000</span>원</span>
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2 class="noti-date">
+            어제<span class="date"><span class="num">3.13</span>월</span>
+          </h2>
+          <ul class="noti-items">
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-benefit" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head">
+                  <strong class="noti-title">혜택</strong>
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-info">
+                  <p>(광고) 김*민님 주민등록증을 등록하셨네요! 버킷리스트를 선택해보세요</p>
+                </div>
+              </div>
+            </li>
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-product" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head">
+                  <strong class="noti-title">보유상품</strong>
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-info">
+                  <p>
+                    [주민등록증 모바일 확인서비스]김*민님 주민등록증을 등록하셨네요! 이제 일상생활에서 다양하게
+                    이용해보세요.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-wallet" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head">
+                  <strong class="noti-title">자산관리</strong>
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-info">
+                  <p>
+                    [주민등록증 모바일 확인서비스]김*민님 주민등록증을 등록하셨네요! 이제 일상생활에서 다양하게
+                    이용해보세요.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-cert" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head is-wrap">
+                  <strong class="noti-title">KB모바일인증서 타기관 인증요청KB모바일인증서 타기관 인증요청</strong>
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-info">
+                  <p>
+                    [주민등록증 모바일 확인서비스]김*민님 주민등록증을 등록하셨네요! 이제 일상생활에서 다양하게
+                    이용해보세요.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-life" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head">
+                  <strong class="noti-title">생활편의</strong>
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-info">
+                  <p>
+                    [주민등록증 모바일 확인서비스]김*민님 주민등록증을 등록하셨네요! 이제 일상생활에서 다양하게
+                    이용해보세요.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-tip" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head">
+                  <strong class="noti-title">금융꿀팁</strong>
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-info">
+                  <p>
+                    [주민등록증 모바일 확인서비스]김*민님 주민등록증을 등록하셨네요! 이제 일상생활에서 다양하게
+                    이용해보세요.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="entry-star-noti-item">
+              <span class="noti-icon is-biz" aria-hidden="true"></span>
+              <div class="noti-content">
+                <div class="noti-head">
+                  <strong class="noti-title">사업자</strong>
+                  <span class="noti-time">09:27</span>
+                </div>
+                <div class="noti-body is-info">
+                  <p>
+                    [주민등록증 모바일 확인서비스]김*민님 주민등록증을 등록하셨네요! 이제 일상생활에서 다양하게
+                    이용해보세요.
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

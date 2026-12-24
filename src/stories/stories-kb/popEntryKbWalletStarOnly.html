@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>국민지갑 - 스타뱅킹 앱 전환 안내 팝업</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <!-- 국민지갑 메인에서 예금 토큰 진입 시 스타뱅킹 앱에서만 되는 서비스 안내 (스토리보드 0.9 35~36p, 피그마 '국민지갑 메인 홈_팝업') -->
+    <div class="modal-dialog-overlay active" role="dialog" aria-modal="true">
+      <div class="modal-dialog-container">
+        <div class="modal-dialog-content">
+          <p class="modal-dialog-description no-title">
+            스타뱅킹 앱에서만 지원하는 서비스입니다.<br />스타뱅킹 앱으로 전환하시겠어요?
+          </p>
+        </div>
+
+        <!-- 하단 4:6 분할 버튼 (취소 4 : 전환하기 6) -->
+        <div class="modal-dialog-footer">
+          <button type="button" class="btn-modal-cancel">취소</button>
+          <button type="button" class="btn-modal-confirm">전환하기</button>
+        </div>
+      </div>
+    </div>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

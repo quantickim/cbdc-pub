@@ -1,0 +1,23 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="matrix(1 0 0 1 8 8)"><svg preserveAspectRatio="none" overflow="visible" viewBox="0 0 32 32" fill="none" width="32" height="32">
+<g id="g1_ic32_&#234;&#184;&#176;&#236;&#176;&#168;&#236;&#152;&#136;&#235;&#167;&#164;">
+<g id="g1_bg" opacity="0">
+</g>
+<g id="g1_icon">
+<g id="g1_Group_2117906001">
+<path id="g1_Vector" d="M10.5948 24.2188L6 28.9105" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="#26282C"/>
+<path id="g1_Vector_2" d="M21.4043 24.2188L25.9991 28.9105" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="#26282C"/>
+<path id="g1_Vector_3" d="M8.7207 26.5625H23.2812" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="#26282C"/>
+</g>
+<path id="g1_Vector_4" d="M20.3043 3.66797H11.6957C9.10522 3.66797 7 5.57339 7 7.91797V19.2513C7 20.0305 7.70435 20.668 8.56522 20.668H23.4348C24.2957 20.668 25 20.0305 25 19.2513V7.91797C25 5.57339 22.8948 3.66797 20.3043 3.66797Z" fill="#96C0FF" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="#26282C"/>
+<g id="g1_Rectangle_34624114">
+<path d="M9.5 9C9.5 7.89543 10.3954 7 11.5 7H20.5C21.6046 7 22.5 7.89543 22.5 9V13H9.5V9Z" fill="white"/>
+<mask id="g1_stroke0_0_147" fill="white">
+<path d="M9.5 9C9.5 7.89543 10.3954 7 11.5 7H20.5C21.6046 7 22.5 7.89543 22.5 9V13H9.5V9Z"/>
+</mask>
+<path d="M22.5 13V9C22.5 7.89543 21.6046 7 20.5 7H11.5C10.3954 7 9.5 7.89543 9.5 9V13H22.5Z" stroke-width="3" stroke="#26282C" mask="url(#g1_stroke0_0_147)"/>
+</g>
+</g>
+</g>
+</svg></g>
+</svg>

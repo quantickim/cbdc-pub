@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>국민지갑 홈 메인 - 예금 토큰 전자지갑 진입</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <!-- 국민지갑 홈 메인 (스토리보드 0.9 35p, 피그마 '국민지갑_홈_메인_지갑4개' 6405:52382).
+         예금 토큰 전자지갑 요소는 헤더 알림 아이콘 왼쪽 예금 토큰 아이콘과 툴팁이고, 나머지는 위치를 보여 주려고 시안대로 넣은 국민지갑 홈 화면이다.
+         시안은 쿠폰 영역까지 스크롤된 모습이라 가려진 '내 쿠폰'·배너 윗부분도 시안 내용대로 넣었다 -->
+    <div class="page-entry-kbwallet-KBB is-home">
+      <!-- 앱바 + 탭·결제·예금 토큰·알림 -->
+      <header class="entry-kbwallet-home-header">
+        <div class="app-bar">
+          <button type="button" class="btn-back" aria-label="뒤로"></button>
+          <h1 class="app-title">국민지갑</h1>
+          <div class="app-icons">
+            <button type="button" class="btn-home" aria-label="홈"></button>
+            <button type="button" class="btn-menu" aria-label="메뉴"></button>
+          </div>
+        </div>
+        <div class="entry-kbwallet-tab-area">
+          <div class="tab-list">
+            <button type="button" class="tab-item is-active">신분</button>
+            <button type="button" class="tab-item">포인트</button>
+            <button type="button" class="tab-item">편의</button>
+            <button type="button" class="tab-item">여행</button>
+          </div>
+          <div class="header-icons">
+            <button type="button" class="btn-pay" aria-label="결제"></button>
+            <div class="header-icon-group">
+              <div class="cbdc-entry">
+                <button type="button" class="btn-cbdc" aria-label="예금 토큰 전자지갑"></button>
+                <!-- 툴팁 (노출 조건·닫기는 국민지갑에서 정함) -->
+                <p class="cbdc-tooltip">예금 토큰 전자 지갑 서비스를 이용해보세요</p>
+              </div>
+              <button type="button" class="btn-alarm" aria-label="알림"></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="entry-kbwallet-home">
+        <!-- 내 쿠폰 + 탄소중립포인트 배너 -->
+        <section class="home-coupon">
+          <div class="home-section-head">
+            <h2 class="home-section-title">내 쿠폰</h2>
+            <button type="button" class="btn-more">더 많은 쿠폰 보기</button>
+          </div>
+          <div class="coupon-box">
+            <span class="coupon-hole" aria-hidden="true"></span>
+            <ul class="coupon-list">
+              <li class="coupon-item is-registered">
+                <i class="coupon-logo is-px" aria-hidden="true"></i>
+                <strong class="coupon-name">군마트(PX)</strong>
+                <span class="coupon-amount"><span class="num">20,000</span>원권</span>
+                <span class="coupon-desc">KB나라사랑쿠폰</span>
+                <span class="coupon-dday">쿠폰확인</span>
+              </li>
+              <li class="coupon-item">
+                <i class="coupon-logo is-tous" aria-hidden="true"></i>
+                <strong class="coupon-name">뚜레쥬르</strong>
+                <span class="coupon-amount"><span class="num">10,000</span>원 할인</span>
+                <span class="coupon-desc">구매쿠폰</span>
+                <span class="coupon-dday is-tous">D-1</span>
+              </li>
+              <li class="coupon-item">
+                <i class="coupon-logo is-natuur" aria-hidden="true"></i>
+                <strong class="coupon-name">나뚜루</strong>
+                <span class="coupon-amount"><span class="num">5,000</span>원 할인</span>
+                <span class="coupon-desc">구매쿠폰</span>
+                <span class="coupon-dday is-natuur">D-1</span>
+              </li>
+            </ul>
+            <span class="coupon-shadow" aria-hidden="true"></span>
+          </div>
+          <div class="home-carbon-banner">
+            <p class="banner-title">탄소중립 실천하면 차곡차곡<br />포인트가 쌓여요</p>
+            <button type="button" class="banner-link">탄소중립포인트 둘러보기</button>
+            <i class="banner-visual" aria-hidden="true"></i>
+          </div>
+          <div class="home-paging" aria-hidden="true">
+            <span class="is-active"></span><span></span><span></span><span></span><span></span>
+          </div>
+        </section>
+
+        <hr class="home-divider" />
+
+        <!-- 포인트 -->
+        <section class="home-points">
+          <h2 class="home-section-title">포인트</h2>
+          <div class="home-box is-line">
+            <button type="button" class="box-title is-link">보유 포인트</button>
+            <dl class="point-rows">
+              <div class="point-row">
+                <dt>원화</dt>
+                <dd><span class="point-num">100,000,000 P</span></dd>
+              </div>
+              <div class="point-row">
+                <dt>외화</dt>
+                <dd><span class="point-num is-foreign">USD 9,999.99 P</span><strong>외 3종</strong></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="home-box">
+            <p class="box-title">포인트 쓰기</p>
+            <dl class="point-rows">
+              <div class="point-row">
+                <dt>외화 사고 팔기</dt>
+                <dd class="is-link"><strong>환전 수수료 무료</strong></dd>
+              </div>
+              <div class="point-row">
+                <dt>금 모으기</dt>
+                <dd class="is-link"><span class="point-num">1,000,000.00 G</span></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="home-box is-menu">
+            <p class="box-title">녹색생활 실천하고 포인트 받기</p>
+            <ul class="home-menu">
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-carbon" aria-hidden="true"></i>탄소중립포인트
+                </button>
+              </li>
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-receipt" aria-hidden="true"></i>전자영수증
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div class="home-box is-easy">
+            <p class="box-title">포인트 쉽게 받기</p>
+            <ul class="easy-menu">
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-walk" aria-hidden="true"></i>매일걷기
+                </button>
+              </li>
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-allowance" aria-hidden="true"></i>용돈받기
+                </button>
+              </li>
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-quiz" aria-hidden="true"></i>스타퀴즈
+                </button>
+              </li>
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-kiosk" aria-hidden="true"></i>KIOSK환전
+                </button>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="home-divider" />
+
+        <!-- 편의 -->
+        <section class="home-convenience">
+          <h2 class="home-section-title">편의</h2>
+          <div class="home-box">
+            <p class="box-title">많이 이용하는 서비스</p>
+            <ul class="home-list">
+              <li>
+                <button type="button" class="list-item">
+                  <i class="home-icon is-notice" aria-hidden="true"></i>
+                  <span class="list-text">
+                    <strong>공공알리미 (국민비서/전자문서)</strong>
+                    <span>생활에 도움되는 중요알림</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="list-item">
+                  <i class="home-icon is-refund" aria-hidden="true"></i>
+                  <span class="list-text">
+                    <strong>숨은 환급금 찾기</strong>
+                    <span>국세환급금, 고용·산재보험료 찾기</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+          <ul class="home-list is-plain">
+            <li>
+              <button type="button" class="list-item">
+                <i class="home-icon is-hometown" aria-hidden="true"></i>
+                <span class="list-text">
+                  <strong>고향사랑기부</strong>
+                  <span>기부하고 답례품 혜택받기</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="list-item">
+                <i class="home-icon is-nft" aria-hidden="true"></i>
+                <span class="list-text"><strong>나만의 디지털 컬렉션 KB NFT 지갑</strong></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="list-item">
+                <i class="home-icon is-safenote" aria-hidden="true"></i>
+                <span class="list-text"><strong>세이프노트에 소중한 기록 암호화 저장</strong></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="list-item">
+                <i class="home-icon is-license" aria-hidden="true"></i>
+                <span class="list-text"><strong>금융연수원 자격증 확인</strong></span>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <hr class="home-divider" />
+
+        <!-- 여행 -->
+        <section class="home-travel">
+          <h2 class="home-section-title">여행</h2>
+          <div class="home-box is-travel">
+            <p class="box-title">해외 나갈때 놓치지 말기</p>
+            <ul class="home-menu is-desc">
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-airport" aria-hidden="true"></i>
+                  <strong>인천공항 빠른길 확인</strong>
+                  <span>출발부터 탑승까지</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-qrpay" aria-hidden="true"></i>
+                  <strong>해외결제</strong>
+                  <span>카드, 환전없는 해외여행</span>
+                </button>
+              </li>
+            </ul>
+            <ul class="home-list is-compact">
+              <li>
+                <button type="button" class="list-item">
+                  <i class="home-icon is-passport" aria-hidden="true"></i>
+                  <span class="list-text"><strong>여권만료일 확인/재발급</strong></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="list-item">
+                  <i class="home-icon is-exchange" aria-hidden="true"></i>
+                  <span class="list-text"><strong>낮은 환율로 미리 환전</strong></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="list-item">
+                  <i class="home-icon is-smartpass" aria-hidden="true"></i>
+                  <span class="list-text"><strong>안면인증으로 빠르고 안전한 출국</strong></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div class="home-box is-travel">
+            <p class="box-title">국내여행의 모든것</p>
+            <ul class="home-menu is-bold">
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-forest" aria-hidden="true"></i>휴양림
+                </button>
+              </li>
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-arboretum" aria-hidden="true"></i>수목원
+                </button>
+              </li>
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-ecology" aria-hidden="true"></i>생태원
+                </button>
+              </li>
+            </ul>
+            <ul class="home-list is-compact">
+              <li>
+                <button type="button" class="list-item">
+                  <i class="home-icon is-museum" aria-hidden="true"></i>
+                  <span class="list-text"><strong>박물관/미술관 무료 관람</strong></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="list-item">
+                  <i class="home-icon is-flight" aria-hidden="true"></i>
+                  <span class="list-text"><strong>국내선 14개 공항 항공권</strong></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="list-item">
+                  <i class="home-icon is-train" aria-hidden="true"></i>
+                  <span class="list-text"><strong>KTX/SRT 기차 예매</strong></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="home-divider" />
+
+        <!-- 국민지갑 이용안내 + 더 많은 서비스 -->
+        <section class="home-service">
+          <h2 class="home-section-title">국민지갑 이용안내</h2>
+          <div class="home-box is-guide">
+            <ul class="home-menu">
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-timeline" aria-hidden="true"></i>타임라인
+                </button>
+              </li>
+              <li>
+                <button type="button" class="menu-item">
+                  <i class="home-icon is-guide" aria-hidden="true"></i>활용백서
+                </button>
+              </li>
+            </ul>
+          </div>
+          <h2 class="home-section-title is-more">더 많은 서비스</h2>
+          <button type="button" class="list-item">
+            <i class="home-icon is-bio" aria-hidden="true"></i>
+            <span class="list-text"><strong>바이오인증 오류잠김 간편 해제</strong></span>
+          </button>
+        </section>
+
+        <hr class="home-divider" />
+
+        <!-- KB금융그룹 이벤트 배너 -->
+        <section class="home-event">
+          <div class="home-section-head">
+            <h2 class="home-section-title">KB금융그룹과 함께하는 이벤트</h2>
+            <button type="button" class="btn-more" aria-label="이벤트 더보기"></button>
+          </div>
+          <ul class="event-list">
+            <li class="event-banner is-stock is-first">
+              <span class="event-company">KB증권</span>
+              <strong class="event-title">약속된 수익률과 함께하는<br />KB증권 발행어음</strong>
+              <i class="event-visual is-1" aria-hidden="true"></i>
+            </li>
+            <li class="event-banner is-insure">
+              <span class="event-company">KB손해보험</span>
+              <strong class="event-title">우리집 댕댕이를 위한<br />KB다이렉트 금쪽같은 펫보험</strong>
+              <i class="event-visual is-2" aria-hidden="true"></i>
+            </li>
+            <li class="event-banner is-blue">
+              <span class="event-company">KB손해보험</span>
+              <strong class="event-title">착한 정기보험 가입하면<br />최대 3포인트 지급</strong>
+              <i class="event-visual is-3" aria-hidden="true"></i>
+            </li>
+            <li class="event-banner is-purple">
+              <span class="event-company">KB손해보험</span>
+              <strong class="event-title">착한 정기보험 가입하면<br />최대 3포인트 지급</strong>
+              <i class="event-visual is-4" aria-hidden="true"></i>
+            </li>
+            <li class="event-banner is-red">
+              <span class="event-company">KB손해보험</span>
+              <strong class="event-title">착한 정기보험 가입하면<br />최대 3포인트 지급</strong>
+              <i class="event-visual is-5" aria-hidden="true"></i>
+            </li>
+            <li class="event-banner is-stock">
+              <span class="event-company">KB증권</span>
+              <strong class="event-title">약속된 수익률과 함께하는<br />KB증권 발행어음</strong>
+              <i class="event-visual is-6" aria-hidden="true"></i>
+            </li>
+          </ul>
+          <div class="home-paging" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
+        </section>
+      </main>
+
+      <!-- 하단: 이용안내·FAQ·공지사항 + 국민지갑 공통 푸터 (시안은 이미지라 글자로 옮김) -->
+      <footer class="entry-kbwallet-home-footer">
+        <div class="footer-links">
+          <button type="button">이용안내</button>
+          <span class="divider" aria-hidden="true"></span>
+          <button type="button">FAQ</button>
+          <span class="divider" aria-hidden="true"></span>
+          <button type="button">공지사항</button>
+        </div>
+        <div class="footer-info">
+          <strong class="footer-title">국민지갑</strong>
+          <div class="footer-policy">
+            <button type="button">개인정보처리방침</button>
+            <span class="divider" aria-hidden="true"></span>
+            <button type="button">위치기반서비스</button>
+            <span class="divider" aria-hidden="true"></span>
+            <button type="button">이용약관</button>
+          </div>
+          <p class="footer-center">고객센터: <a href="tel:1588-9999">1588-9999</a> (평일 09:00 ~ 18:00)</p>
+          <p class="footer-copy">&copy; KB KOOKMIN BANK</p>
+        </div>
+      </footer>
+    </div>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

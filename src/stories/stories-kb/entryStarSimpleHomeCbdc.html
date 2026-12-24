@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>스타뱅킹 간편홈 - 예금 토큰 전자지갑 대표계좌</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <!-- 스타뱅킹 간편홈 대표계좌가 예금 토큰 전자지갑일 때 (스토리보드 0.9 31p, 피그마 '스타포인트_만19세이상' 5889:124362).
+         스타포인트 대표계좌 화면(entryStarSimpleHome.html)과 대표계좌 카드만 다르고, 카드는 예금 토큰 전자지갑 카드다 -->
+    <div class="page-entry-star-KBB is-simple-home">
+      <!-- 간편홈 켬·알림·상담·검색·메뉴 -->
+      <header class="entry-star-simple-header">
+        <div class="header-menu">
+          <div class="simple-toggle">
+            간편홈<button type="button" class="switch" aria-pressed="true" aria-label="간편홈 켬">ON</button>
+          </div>
+          <div class="header-links">
+            <button type="button">알림</button>
+            <button type="button">상담</button>
+            <button type="button">검색</button>
+            <button type="button">메뉴</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="entry-star-simple-home">
+        <div class="simple-user">
+          <button type="button" class="user-name">
+            <i class="icon-id-card" aria-hidden="true"></i><span><strong>김국민</strong>님</span>
+          </button>
+          <span class="grade-chip"><i class="icon-vvip" aria-hidden="true"></i>VVIP</span>
+        </div>
+
+        <!-- 대표계좌 넘김 (예금 토큰 전자지갑 대표계좌) -->
+        <section class="entry-star-card-area">
+          <div class="entry-star-card">
+            <div class="card-head">
+              <i class="icon-cbdc" aria-hidden="true"></i>
+              <div>
+                <strong class="card-name">예금 토큰 전자지갑</strong>
+                <span class="card-account"
+                  >123456-78-910234<button type="button" class="btn-copy" aria-label="계좌번호 복사"></button
+                ></span>
+              </div>
+            </div>
+            <button type="button" class="btn-more" aria-label="더보기"></button>
+            <div class="card-bottom">
+              <div class="card-amount">
+                <span><span class="amount">1,000</span><span class="unit">원</span></span>
+                <button type="button" class="btn-hide">숨김</button>
+              </div>
+              <div class="card-buttons">
+                <button type="button" class="is-primary">결제</button>
+                <button type="button">충전</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-paging">
+            <i class="icon-setting" aria-hidden="true"></i>대표계좌 설정
+            <span class="page-count"
+              >1 <span class="total"><span class="slash">/</span> 5</span></span
+            >
+          </div>
+        </section>
+
+        <!-- 메뉴 카드: 예금 토큰 전자지갑 진입 (피그마 '예금토큰전자지갑') -->
+        <button type="button" class="entry-star-menu-card">
+          <i class="icon-menu-wallet" aria-hidden="true"></i>
+          <span class="menu-text">
+            <strong class="menu-title">안전하고 편리한</strong>
+            <span class="menu-desc">예금 토큰 전자지갑</span>
+          </span>
+          <i class="icon-arrow" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="entry-star-menu-card is-reservation">
+          <i class="icon-menu-wallet" aria-hidden="true"></i>
+          <span class="menu-text">
+            <strong class="menu-title">은행가서 기다리지 않는 방법</strong>
+            <span class="menu-desc">번호표 미리 뽑고, 상담예약까지</span>
+          </span>
+          <i class="icon-arrow" aria-hidden="true"></i>
+        </button>
+
+        <!-- 메뉴 목록 (피그마 '메뉴'는 위 카드와 겹쳐 있어 카드 사이 16px 간격으로 아래에 둠) -->
+        <section class="simple-menu-list">
+          <ul>
+            <li>
+              <button type="button" class="menu-item"><i class="menu-icon" aria-hidden="true"></i>통합거래내역</button>
+            </li>
+            <li>
+              <button type="button" class="menu-item">
+                <i class="menu-icon is-payment" aria-hidden="true"></i>자동이체 관리
+              </button>
+            </li>
+            <li>
+              <button type="button" class="menu-item">
+                <i class="menu-icon is-security" aria-hidden="true"></i>보안서비스
+              </button>
+            </li>
+            <li>
+              <button type="button" class="menu-item">
+                <i class="menu-icon is-setting" aria-hidden="true"></i>환경설정
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 사고신고 전화 -->
+        <section class="simple-report">
+          <p class="report-title"><i class="menu-icon is-report" aria-hidden="true"></i>사고신고 전화(ARS)</p>
+          <div class="report-buttons">
+            <button type="button" class="btn-call">1588-9999</button>
+            <button type="button" class="btn-call">1599-9999</button>
+          </div>
+        </section>
+
+        <!-- 공지 -->
+        <div class="simple-notice">
+          <span class="notice-chip">공지</span>
+          <p class="notice-text">법원업무 시행에 따른 사전 안내</p>
+        </div>
+      </main>
+
+      <!-- 하단: KB Pay·국민지갑(신분증) 바 + 탭바 -->
+      <nav class="entry-star-simple-tab-bar">
+        <div class="pay-menu">
+          <button type="button">KB Pay</button>
+          <span class="divider" aria-hidden="true"></span>
+          <button type="button" class="is-kbwallet">국민지갑(신분증)</button>
+        </div>
+        <ul class="tab-menu">
+          <li>
+            <button type="button" class="tab-item"><i class="tab-icon" aria-hidden="true"></i>전체계좌</button>
+          </li>
+          <li>
+            <button type="button" class="tab-item">
+              <i class="tab-icon is-financial" aria-hidden="true"></i>금융상품
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tab-item">
+              <i class="tab-icon is-management" aria-hidden="true"></i>자산관리
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tab-item"><i class="tab-icon is-gift" aria-hidden="true"></i>혜택</button>
+          </li>
+          <li>
+            <button type="button" class="tab-item is-card" aria-label="카드"></button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

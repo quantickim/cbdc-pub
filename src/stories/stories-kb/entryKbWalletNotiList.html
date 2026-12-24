@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>국민지갑 My알림 - 예금 토큰 전자지갑 가입 완료 알림</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <!-- 국민지갑 알림함 My알림 목록 (피그마 'FAL21000_My알림_목록' 5889:114528).
+         예금 토큰 전자지갑 요소는 첫 번째 '가입완료' 알림이고, 나머지는 위치를 보여 주려고 시안대로 넣은 국민지갑 알림함 화면이다.
+         000 은 고객 이름 -->
+    <div class="page-entry-kbwallet-KBB is-noti">
+      <!-- KB Wallet 바(줄이기·닫기) + 알림함 -->
+      <header class="entry-kbwallet-noti-header">
+        <div class="wallet-bar">
+          <h1 class="wallet-logo">KB Wallet</h1>
+          <div class="wallet-bar-icons">
+            <button type="button" class="btn-reduce" aria-label="줄이기"></button>
+            <button type="button" class="btn-close" aria-label="닫기"></button>
+          </div>
+        </div>
+        <div class="sub-bar">
+          <button type="button" class="btn-back" aria-label="뒤로"></button>
+          <h2 class="sub-title">알림함</h2>
+          <button type="button" class="btn-wallet-home" aria-label="KB Wallet 홈"></button>
+        </div>
+      </header>
+
+      <main class="entry-kbwallet-noti">
+        <div class="noti-tab" role="tablist">
+          <button type="button" class="noti-tab-item is-active" role="tab" aria-selected="true">My알림</button>
+          <button type="button" class="noti-tab-item" role="tab" aria-selected="false">이벤트</button>
+          <button type="button" class="noti-tab-item" role="tab" aria-selected="false">공지사항</button>
+        </div>
+
+        <div class="noti-filter">
+          <button type="button" class="btn-push-setting">푸시설정</button>
+          <button type="button" class="btn-period">6개월・전체</button>
+        </div>
+
+        <ul class="entry-kbwallet-noti-list">
+          <!-- 예금 토큰 전자지갑 가입 완료 알림 -->
+          <li class="entry-kbwallet-noti-item">
+            <i class="icon-noti-cbdc" aria-hidden="true"></i>
+            <div class="noti-head">
+              <strong class="noti-title">가입완료</strong>
+              <span class="noti-time">1분 전</span>
+            </div>
+            <p class="noti-text">000님, 환영합니다!</p>
+          </li>
+          <li class="entry-kbwallet-noti-item">
+            <i class="icon-noti is-cert" aria-hidden="true"></i>
+            <div class="noti-head">
+              <strong class="noti-title">전자증명서</strong>
+              <span class="noti-time">1분 전</span>
+            </div>
+            <p class="noti-text">[주민등록표등본]이(가) 발급되었습니다.</p>
+          </li>
+          <li class="entry-kbwallet-noti-item">
+            <i class="icon-noti is-secretary" aria-hidden="true"></i>
+            <div class="noti-head">
+              <strong class="noti-title">국민비서</strong>
+              <span class="noti-time">3시간 전</span>
+            </div>
+            <p class="noti-text">[국민비서] 서비스 알림설정 변경완료 안내</p>
+          </li>
+          <li class="entry-kbwallet-noti-item">
+            <i class="icon-noti is-coupon" aria-hidden="true"></i>
+            <div class="noti-head">
+              <strong class="noti-title">쿠폰</strong>
+              <span class="noti-time">3일 전</span>
+            </div>
+            <p class="noti-text">OCR 쿠폰의 만료기간이 3일 남았습니다. 사용기간 확인하실 후 만료 전에 사용하세요.</p>
+          </li>
+        </ul>
+
+        <button type="button" class="btn-noti-more">더보기</button>
+      </main>
+    </div>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

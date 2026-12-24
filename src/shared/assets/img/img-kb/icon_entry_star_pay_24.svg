@@ -1,0 +1,20 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg x="3.4" y="4.4" width="16.45" height="16.2" viewBox="0 0 16.45 16.2" overflow="visible">
+<g>
+<path d="M15.85 4.6V0.6L11.85 0.6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#C6CBD0"/>
+<path d="M15.85 11.6V15.6L11.85 15.6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#C6CBD0"/>
+<path d="M0.6 11.6V15.6L4.6 15.6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#C6CBD0"/>
+<path d="M0.85 4.6V0.6L4.85 0.6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#C6CBD0"/>
+<g>
+<use xlink:href="#stroke0_0_290" fill="#26282C"/>
+<mask id="stroke1_0_290" fill="white">
+<use xlink:href="#stroke0_0_290"/>
+</mask>
+<path d="M2.35 8.1L2.35 7.6C2.35 7.32386 2.57386 7.1 2.85 7.1L13.85 7.1C14.1261 7.1 14.35 7.32386 14.35 7.6L14.35 8.1C14.35 8.37614 14.1261 8.6 13.85 8.6L2.85 8.6C2.57386 8.6 2.35 8.37614 2.35 8.1Z" stroke-width="2" stroke="#C6CBD0" mask="url(#stroke1_0_290)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_290" d="M2.35 7.6L2.35 8.1C2.35 8.37614 2.57386 8.6 2.85 8.6L13.85 8.6C14.1261 8.6 14.35 8.37614 14.35 8.1L14.35 7.6C14.35 7.32386 14.1261 7.1 13.85 7.1L2.85 7.1C2.57386 7.1 2.35 7.32386 2.35 7.6Z"/>
+</defs>
+</svg>
+</svg>

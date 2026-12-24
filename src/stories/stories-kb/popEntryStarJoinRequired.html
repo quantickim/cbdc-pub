@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>스타뱅킹 - 결제 시 예금 토큰 가입 필수 안내 팝업</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <!-- 스타뱅킹에서 결제를 누르고 예금 토큰 전자지갑이 없을 때 (스토리보드 0.9 27~31p, 피그마 '결제 시 예금 토큰 가입 필수 안내 팝업') -->
+    <div class="modal-dialog-overlay active" role="dialog" aria-modal="true">
+      <div class="modal-dialog-container">
+        <div class="modal-dialog-content">
+          <p class="modal-dialog-description no-title">
+            결제는 예금 토큰 전자지갑이 먼저 개설되어야 합니다. 개설 후 다시 결제해주세요.
+          </p>
+        </div>
+
+        <!-- 하단 4:6 분할 버튼 (취소 4 : 가입하기 6) -->
+        <div class="modal-dialog-footer">
+          <button type="button" class="btn-modal-cancel">취소</button>
+          <button type="button" class="btn-modal-confirm">가입하기</button>
+        </div>
+      </div>
+    </div>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g transform="matrix(1 0 0 1 6.5 7)"><svg preserveAspectRatio="none" overflow="visible" viewBox="0 0 34 34" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink" width="34" height="34">
+<g id="g1_ic32_home_&#237;&#156;&#180;&#236;&#150;&#145;&#235;&#166;&#188;">
+<g id="g1_48*48">
+</g>
+<g id="g1_Group_427319372">
+<ellipse id="g1_Ellipse_1538" cx="11.698" cy="12.3757" rx="10.282" ry="10.282" fill="#9FE2FF" stroke-width="1.75" stroke="#26282C"/>
+<path id="g1_Line_391" d="M11.6992 15.8047L11.6992 31.9984" stroke-width="1.75" stroke-linecap="round" stroke="#26282C"/>
+<path id="g1_Line_395" d="M19.6934 29.5156L19.6934 31.7648" stroke-width="1.75" stroke-linecap="round" stroke="#26282C"/>
+<path id="g1_Line_397" d="M19.6934 22.6484L19.6934 24.3621" stroke-width="1.75" stroke-linecap="round" stroke="#26282C"/>
+<path id="g1_Line_396" d="M26.5508 29.5156L26.5508 31.7648" stroke-width="1.75" stroke-linecap="round" stroke="#26282C"/>
+<path id="g1_Line_398" d="M26.5508 22.6484L26.5508 24.3621" stroke-width="1.75" stroke-linecap="round" stroke="#26282C"/>
+<path id="g1_Line_394" d="M3.79492 32.0469L32.5838 32.0469" stroke-width="1.75" stroke-linecap="round" stroke="#26282C"/>
+<path id="g1_Line_392" d="M14.4883 12.375L11.698 15.994" stroke-width="1.75" stroke-linecap="round" stroke="#26282C"/>
+<path id="g1_Line_393" d="M8.77759 12.3873L11.6997 15.8145" stroke-width="1.75" stroke-linecap="round" stroke="#26282C"/>
+<g id="g1_Rectangle_34624438">
+<use xlink:href="#g1_stroke0_0_204" fill="white"/>
+<mask id="g1_stroke1_0_204" fill="white">
+<use xlink:href="#g1_stroke0_0_204"/>
+</mask>
+<path d="M29.9769 29.5091V25.4903C29.9769 24.5551 29.2187 23.7969 28.2834 23.7969H17.961C17.0258 23.7969 16.2676 24.5551 16.2676 25.4903V29.5091H29.9769Z" stroke-width="3.5" stroke="#26282C" mask="url(#g1_stroke1_0_204)"/>
+</g>
+</g>
+</g>
+<defs>
+<path id="g1_stroke0_0_204" d="M16.2676 25.4903C16.2676 24.5551 17.0258 23.7969 17.961 23.7969H28.2834C29.2187 23.7969 29.9769 24.5551 29.9769 25.4903V29.5091H16.2676V25.4903Z"/>
+</defs>
+</svg></g>
+</svg>

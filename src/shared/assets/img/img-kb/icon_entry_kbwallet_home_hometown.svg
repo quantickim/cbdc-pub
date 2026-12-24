@@ -1,0 +1,36 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g transform="matrix(1 0 0 1 11.25 15.2656)"><svg preserveAspectRatio="none" overflow="visible" viewBox="0 0 25.5 21.5001" fill="none" width="26" height="22">
+<g id="g1_&#237;&#149;&#152;&#237;&#138;&#184;">
+<path id="g1_&#237;&#149;&#152;&#237;&#138;&#184;_2" d="M18.5516 0.773017C15.7978 0.490534 13.634 2.88912 12.7489 4.10858C10.7819 1.26795 8.42141 0.681712 7.04449 0.773017C4.58571 0.936061 0.75 3.03261 0.75 8.08975C0.75 13.0807 6.15933 17.2356 9.89668 19.818C11.6416 21.0237 14.2241 21.0016 15.4044 20.0857C18.945 17.6648 24.6494 12.6089 24.7478 8.08975C24.8461 3.5706 21.6989 1.09585 18.5516 0.773017Z" fill="#FFA5A5" stroke-width="1.5" stroke="#26282C"/>
+</g>
+</svg></g>
+<g transform="matrix(1 0 0 1 15 8.0156)"><svg preserveAspectRatio="none" overflow="visible" viewBox="0 0 18 14.1406" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink" width="18" height="14">
+<g id="g2_&#235;&#143;&#153;&#236;&#160;&#132;">
+<g id="g2_&#236;&#158;&#133;&#234;&#181;&#172;">
+<use xlink:href="#g2_stroke0_0_123" fill="#732E2E"/>
+<mask id="g2_stroke1_0_123" fill="white">
+<use xlink:href="#g2_stroke0_0_123"/>
+</mask>
+<path d="M0.75 14.1406H17.25C17.6642 14.1406 18 13.8048 18 13.3906C18 12.9764 17.6642 12.6406 17.25 12.6406H0.75C0.335786 12.6406 0 12.9764 0 13.3906C0 13.8048 0.335787 14.1406 0.75 14.1406Z" stroke-width="3" stroke-linejoin="round" stroke="#26282C" mask="url(#g2_stroke1_0_123)"/>
+</g>
+<mask id="g2_mask0_0_123" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="13">
+<rect id="g2_Rectangle_151152045" width="18" height="12.65" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#g2_mask0_0_123)">
+<g id="g2_&#235;&#143;&#153;&#236;&#160;&#132;_2">
+<circle id="g2_Ellipse_950" cx="8.99998" cy="8.99998" r="8" fill="#FFE177" stroke-width="1.5" stroke="#26282C"/>
+<g id="g2_&#237;&#149;&#152;&#237;&#138;&#184;">
+</g>
+<g id="g2_&#236;&#155;&#144;">
+<path id="g2_Vector_530" d="M6.09393 5.99998L7.51525 10.2638L8.93657 5.99998L10.3579 10.2638L11.7792 5.99998" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#26282C"/>
+<path id="g2_Vector_531" d="M5.38279 8.03123L6.39802 8.03123" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#26282C"/>
+<path id="g2_Vector_532" d="M11.4765 8.03123L12.4918 8.03123" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#26282C"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<path id="g2_stroke0_0_123" d="M0 13.3906C0 12.9764 0.335786 12.6406 0.75 12.6406H17.25C17.6642 12.6406 18 12.9764 18 13.3906C18 13.8048 17.6642 14.1406 17.25 14.1406H0.75C0.335787 14.1406 0 13.8048 0 13.3906Z"/>
+</defs>
+</svg></g>
+</svg>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <title>스타뱅킹 기본홈 목록형 - 예금 토큰 전자지갑 진입</title>
+    <link rel="stylesheet" href="../../shared/assets/styles/kb.css" />
+  </head>
+  <body class="KBB">
+    <!-- 스타뱅킹 기본홈 목록형 상단배너 1 (스토리보드 0.9 27p, 피그마 '홈_리스트형_A 상단배너 1' 5889:117007).
+         예금 토큰 전자지갑 요소는 상단 배너와 퀵메뉴 '예금토큰 전자지갑'이고, 나머지는 위치를 보여 주려고 시안대로 넣은 스타뱅킹 홈 화면이다 -->
+    <div class="page-entry-star-KBB is-home-list">
+      <!-- 스타뱅킹 헤더 (등급·이름·알림·검색·전체메뉴) -->
+      <header class="entry-star-header">
+        <div class="header-menu">
+          <div class="header-user">
+            <span class="grade-chip"><i class="icon-vip" aria-hidden="true"></i>VIP</span>
+            <button type="button" class="user-name">김국민님</button>
+          </div>
+          <div class="header-icons">
+            <button type="button" class="icon-notification" aria-label="알림"></button>
+            <button type="button" class="icon-search" aria-label="검색"></button>
+            <button type="button" class="icon-menu" aria-label="전체메뉴"></button>
+          </div>
+        </div>
+      </header>
+
+      <main class="entry-star-home">
+        <div class="home-contents">
+          <!-- 상단 배너: 예금 토큰 전자지갑 가입 유도 (피그마 'A상단배너_01') -->
+          <section class="entry-star-banner">
+            <div class="banner-text">
+              <p class="banner-title">예금 토큰 전자지갑 가입하고</p>
+              <p class="banner-desc">다양한 바우처 혜택 받기!</p>
+              <i class="banner-carousel" aria-hidden="true"></i>
+            </div>
+            <i class="banner-visual" aria-hidden="true"></i>
+          </section>
+
+          <div class="home-card-set">
+            <!-- 계좌 -->
+            <div class="home-group">
+              <button type="button" class="home-all-account">
+                <span class="title">내 계좌 전체보기</span>
+              </button>
+              <section class="home-account">
+                <ul class="account-list">
+                  <li class="account-item">
+                    <i class="logo-bank" aria-hidden="true"></i>
+                    <div class="account-info">
+                      <p class="account-name">
+                        KB국민ONE통장<span class="account-num">(3456)</span><i class="icon-copy" aria-hidden="true"></i>
+                      </p>
+                      <p class="account-amount">1,520,000<span class="unit">원</span></p>
+                    </div>
+                    <button type="button" class="btn-account">이체</button>
+                  </li>
+                  <li class="account-item">
+                    <i class="logo-bank" aria-hidden="true"></i>
+                    <div class="account-info">
+                      <p class="account-name">KB Star 정기예금<span class="account-num">(5678)</span></p>
+                      <p class="account-amount">5,396,000<span class="unit">원</span></p>
+                    </div>
+                    <button type="button" class="btn-account">조회</button>
+                  </li>
+                </ul>
+                <div class="account-btn-set">
+                  <button type="button" class="btn-setting">설정</button>
+                  <span class="divider" aria-hidden="true"></span>
+                  <span class="balance">잔액<i class="icon-switch" aria-hidden="true"></i></span>
+                  <button type="button" class="btn-more">더보기</button>
+                </div>
+              </section>
+            </div>
+
+            <!-- 위젯 -->
+            <div class="home-group">
+              <section class="home-widget home-stock">
+                <div class="widget-title">
+                  <p class="title">오늘의 증시</p>
+                  <p class="time">2026.05.28 10:25:30<i class="icon-refresh" aria-hidden="true"></i></p>
+                </div>
+                <div class="stock-list">
+                  <div class="stock-item is-down">
+                    <span class="label">코스피</span>
+                    <p class="value"><span class="index">5,440.38</span><span class="change">▼14.79 (-2.75%)</span></p>
+                  </div>
+                  <span class="divider" aria-hidden="true"></span>
+                  <div class="stock-item is-up">
+                    <span class="label">코스닥</span>
+                    <p class="value"><span class="index">1,047.13</span><span class="change">▲14.79 (2.75%)</span></p>
+                  </div>
+                </div>
+                <button type="button" class="stock-link">
+                  <i class="icon-chart" aria-hidden="true"></i>KB증권 주식 투자하기
+                </button>
+              </section>
+
+              <section class="home-widget home-asset">
+                <div class="widget-title">
+                  <p class="title">나의 총 자산</p>
+                  <p class="time">2026.05.28 10:25</p>
+                </div>
+                <div class="asset-amount">
+                  <button type="button" class="btn-hide">숨김</button>
+                  <p class="amount">102,917,476<span class="unit">원</span></p>
+                </div>
+              </section>
+
+              <section class="home-widget home-exchange">
+                <div class="widget-title">
+                  <p class="title">오늘의 환율</p>
+                  <p class="time">2026.05.28 10:25<i class="icon-refresh" aria-hidden="true"></i></p>
+                </div>
+                <div class="exchange-list">
+                  <div class="exchange-item">
+                    <span class="currency"><i class="flag is-usd" aria-hidden="true"></i>USD</span>
+                    <span class="rate">1,427.49</span>
+                  </div>
+                  <span class="divider" aria-hidden="true"></span>
+                  <div class="exchange-item">
+                    <span class="currency"><i class="flag is-jpy" aria-hidden="true"></i>JPY</span>
+                    <span class="rate">982.70</span>
+                  </div>
+                  <span class="divider" aria-hidden="true"></span>
+                  <div class="exchange-item">
+                    <span class="currency"><i class="flag is-eur" aria-hidden="true"></i>EUR</span>
+                    <span class="rate">1,479.36</span>
+                  </div>
+                </div>
+                <button type="button" class="exchange-link">지정환율 알림 설정</button>
+              </section>
+
+              <!-- 퀵메뉴 (피그마 '혜택_list'). 예금 토큰 전자지갑 진입은 세 번째 '예금토큰 전자지갑' -->
+              <section class="entry-star-quick-menu">
+                <button type="button" class="quick-item">
+                  <span class="quick-title">모바일신분증</span>
+                  <i class="quick-icon is-id" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="quick-item">
+                  <span class="quick-title">패밀리뱅킹</span>
+                  <i class="quick-icon is-family" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="quick-item is-cbdc">
+                  <span class="quick-title">예금토큰<br />전자지갑</span>
+                  <i class="quick-icon is-cbdc-wallet" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="quick-item is-briefing">
+                  <span class="quick-title">1분 브리핑<br />증시 안내</span>
+                  <i class="quick-icon is-briefing" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="quick-item">
+                  <span class="quick-title">매일<br />용돈 받기</span>
+                  <i class="quick-icon is-pocket-money" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="quick-item is-add">
+                  <span class="quick-title">메뉴 추가</span>
+                  <i class="quick-icon is-add" aria-hidden="true"></i>
+                </button>
+              </section>
+            </div>
+          </div>
+
+          <!-- 공지사항 -->
+          <div class="home-notice">
+            <span class="notice-chip">공지</span>
+            <p class="notice-text">일부기관 시스템 점검에 따른 마이데이터 금융거래</p>
+          </div>
+        </div>
+
+        <button type="button" class="btn-simple-home">간편홈 보기</button>
+      </main>
+
+      <!-- 스타뱅킹 하단 탭바 -->
+      <nav class="entry-star-tab-bar">
+        <ul class="tab-menu">
+          <li>
+            <button type="button" class="tab-item"><i class="tab-icon is-product" aria-hidden="true"></i>상품</button>
+          </li>
+          <li>
+            <button type="button" class="tab-item"><i class="tab-icon is-asset" aria-hidden="true"></i>자산</button>
+          </li>
+          <li>
+            <button type="button" class="tab-item"><i class="tab-icon is-wallet" aria-hidden="true"></i>지갑</button>
+          </li>
+          <li>
+            <button type="button" class="tab-item"><i class="tab-icon is-benefit" aria-hidden="true"></i>혜택</button>
+          </li>
+          <li>
+            <button type="button" class="tab-item"><i class="tab-icon is-theme" aria-hidden="true"></i>테마</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <script src="../../shared/assets/js/js-kb/pub-change-notes.js"></script>
+  </body>
+</html>
